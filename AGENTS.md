@@ -2,7 +2,11 @@
 
 ## Product and Sources
 
-Find My Flower (איפה הפרח?) helps families and friends of flight cadets understand the three-year course, see completed and upcoming stages, and exchange practical tips. Use the local Part A specification (`Recource/חלק א' - אפיון.pdf`) for product behavior and wireframes. Use the Part B frontend rubric and the HTML, CSS, and JavaScript slides in the workspace's `Recources/` folder for implementation. The résumé and personal-site exercises have separate requirements.
+Find My Flower (איפה הפרח?) is an introductory web development course project. It helps families and friends of flight cadets understand the three-year course, see completed and upcoming stages, and exchange practical tips. Use the local Part A specification (`Recource/חלק א' - אפיון.pdf`) for product behavior and wireframes. Use the Part B frontend rubric and the HTML, CSS, and JavaScript slides in the workspace's `Course Recources/` folder for implementation. The résumé and personal-site exercises have separate requirements.
+
+## Course Scope and Code Defense
+
+Use only techniques and tools taught in the course presentations or explicitly permitted by the project instructions. Prefer straightforward implementations that a student in an introductory web course can explain. For example, use named functions and the DOM event listeners covered in class for quiz interactions. Every team member must be able to explain, test, and modify the submitted code during the project defense, including code written with AI assistance.
 
 ## Planned User Flow
 
@@ -22,4 +26,4 @@ Find My Flower (איפה הפרח?) helps families and friends of flight cadets 
 
 Run `python -m http.server 8000` from the repository and open `http://localhost:8000/html/index.html`. Check navigation and layouts on desktop and mobile. Record expected and actual results for three cases covering success, invalid input, and an edge case. Fix failures or document those that remain.
 
-Submit a ZIP of the frontend and a short PDF with run instructions, test results, significant deviations from Part A, and an explanation of one JavaScript component covering its purpose, inputs, UI effects, and unexpected inputs. AI assistance is allowed. Describe one use and how you verified it. Every team member must be able to explain, test, and modify the submitted code.
+Submit a ZIP of the frontend and a short PDF with run instructions, test results, significant deviations from Part A, and an explanation of one JavaScript component covering its purpose, inputs, UI effects, and unexpected inputs. AI assistance is allowed. Describe one use and how you verified it.
