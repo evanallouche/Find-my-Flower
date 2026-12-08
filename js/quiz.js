@@ -280,9 +280,13 @@ function showResult() {
     document.getElementById("result-text").innerHTML =
         finalAssessment.months + " חודשים מהגיוס · מגמה: " + finalAssessment.track;
 
-    // הקישורים מעבירים את מספר השלב בכתובת, כדי שהעמוד הבא יידע איזה שלב להציג
+    // הקישור למפה מעביר את כל הפרטים הדרושים לסיכום האבחון.
     document.getElementById("result-link").href = "stage.html?stage=" + finalAssessment.stage;
-    document.getElementById("result-map-link").href = "map.html?stage=" + mapStage;
+    const mapParams = new URLSearchParams();
+    mapParams.set("stage", mapStage);
+    mapParams.set("months", finalAssessment.months);
+    mapParams.set("track", finalAssessment.track);
+    document.getElementById("result-map-link").href = "map.html?" + mapParams.toString();
 }
 
 // שליחת הטופס: מחשבים את המיקום, ואם יש סתירה מציגים חלון הבהרה
