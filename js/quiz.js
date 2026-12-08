@@ -1,173 +1,338 @@
-const quizForm = document.getElementById('quiz-form');
-const quizSteps = Array.from(quizForm.querySelectorAll('.step'));
-const enlistDate = document.getElementById('enlist-date');
-const courseNumber = document.getElementById('course-number');
-const stageNames = ['מכין', 'בסיסי', 'ראשוני', 'מבואות', 'מסלולים', 'מתקדם'];
-const housingStages = ['home-giladim', 'home-hiltons', 'home-herods-flight', 'home-herods-study'];
-const mismatch = document.getElementById('mismatch');
-const result = document.getElementById('result');
-let currentStep = 0;
-let pendingAssessment;
+// שאלון האבחון: מציג שאלה אחת בכל פעם, מדלג על שאלות לא רלוונטיות,
+// בודק את הקלט, ובסוף מחשב באיזה שלב הפרח נמצא ומציג את התוצאה.
 
-function showFieldError(field, errorId, message) {
-    document.getElementById(errorId).textContent = message;
-    field.setAttribute('aria-invalid', String(Boolean(message)));
-    return !message;
+const stageNames = ["מכין", "בסיסי", "ראשוני", "מבואות", "מסלולים", "מתקדם"];
+const totalSteps = 9;   // מספר השאלות בטופס (step-1 עד step-9)
+const courseMonths = 36; // אורך הקורס בחודשים
+const monthsPerStage = 6; // כל שלב נמשך חצי שנה
+
+// האירועים (תיבות הסימון) של כל שלב. המיקום במערך = מספר השלב
+const stageEvents = [
+    ["event-intake", "event-basic-training", "event-oath", "event-check-10", "event-check-15"], // מכין
+    ["event-navigation", "event-parachute", "event-escape", "event-officer", "event-masada", "event-track-check"], // בסיסי
+    ["event-flying", "event-solo", "event-mutual"], // ראשוני
+    ["event-university", "event-intro-flight"], // מבואות
+    ["event-pow", "event-centrifuge"], // מסלולים
+    ["event-advanced-flight", "event-wings"] // מתקדם
+];
+// באיזו שאלה (step) מופיעים האירועים של כל שלב
+const stageEventStep = [2, 3, 5, 6, 6, 7];
+
+// אפשרויות המגורים לפי סדר השלבים (הרודס השכלה מתאים למבואות וגם למסלולים)
+const homeIds = ["home-giladim", "home-hiltons", "home-herods-flight", "home-herods-study"];
+
+const quizForm = document.getElementById("quiz-form");
+const enlistDate = document.getElementById("enlist-date");
+const courseNumber = document.getElementById("course-number");
+const mismatch = document.getElementById("mismatch");
+const result = document.getElementById("result");
+
+let currentStep = 0;   // השאלה שמוצגת עכשיו (0 = השאלה הראשונה)
+let finalAssessment;   // תוצאת החישוב, נשמרת עד שהמשתמש מאשר אותה
+
+// ---------- חישובי תאריכים ----------
+
+// מחזירה כמה חודשים עברו מתאריך הגיוס עד היום.
+// ערך השדה נראה כך: "2025-03" (שנה-חודש)
+function getElapsedMonths() {
+    const year = Number(enlistDate.value.slice(0, 4));
+    const month = Number(enlistDate.value.slice(5, 7));
+    const today = new Date();
+    return (today.getFullYear() - year) * 12 + (today.getMonth() + 1) - month;
 }
 
+// מחזירה את מספר השלב (0-5) לפי מספר החודשים מהגיוס
+function getStageByMonths(months) {
+    let stage = Math.floor(months / monthsPerStage);
+    if (stage > 5) {
+        stage = 5;
+    }
+    return stage;
+}
+
+// מחזירה את השלב לפי המגורים שנבחרו, או -1 אם לא ידוע
+function getHomeStage() {
+    for (let i = 0; i < homeIds.length; i++) {
+        if (document.getElementById(homeIds[i]).checked) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// ---------- בדיקת הקלט בשאלה הראשונה ----------
+
+// מציגה הודעת שגיאה ליד השדה ומסמנת אותו באדום (או מנקה אם אין שגיאה)
+function setFieldError(field, errorId, message) {
+    document.getElementById(errorId).innerHTML = message;
+    if (message === "") {
+        field.classList.remove("invalid");
+    } else {
+        field.classList.add("invalid");
+    }
+}
+
+// בודקת את תאריך הגיוס ומספר הקורס. מחזירה true אם הכל תקין
 function validateDetails() {
-    const months = getElapsedMonths(enlistDate.value);
-    let dateError = '';
-    if (Number.isNaN(months)) {
-        dateError = 'בחרו חודש ושנת גיוס.';
-    } else if (months < 0) {
-        dateError = 'תאריך הגיוס אינו יכול להיות בעתיד.';
-    } else if (months > courseMonths) {
-        dateError = 'תאריך הגיוס חייב להיות בטווח של שלוש השנים האחרונות.';
+    let dateError = "";
+    if (enlistDate.value === "") {
+        dateError = "בחרו חודש ושנת גיוס.";
+    } else if (getElapsedMonths() < 0) {
+        dateError = "תאריך הגיוס אינו יכול להיות בעתיד.";
+    } else if (getElapsedMonths() > courseMonths) {
+        dateError = "תאריך הגיוס אינו תקין. יש לבחור תאריך גיוס מהעבר בטווח של עד 3 שנים.";
     }
-    const validDate = showFieldError(enlistDate, 'date-error', dateError);
-    const validCourse = showFieldError(
-        courseNumber, 'course-error', courseNumber.validity.valid ? '' : 'הזינו מספר קורס שלם וחיובי.'
-    );
-    return validDate && validCourse;
+    setFieldError(enlistDate, "date-error", dateError);
+
+    // מספר קורס לא חובה, אבל אם הוזן הוא חייב להיות מספר שלם וחיובי
+    let courseError = "";
+    if (courseNumber.value !== "" && (courseNumber.value < 1 || courseNumber.value % 1 !== 0)) {
+        courseError = "הזינו מספר קורס שלם וחיובי.";
+    }
+    setFieldError(courseNumber, "course-error", courseError);
+
+    return dateError === "" && courseError === "";
 }
 
-function visibleSteps() {
-    const dateStage = getStageIndex(Math.max(0, getElapsedMonths(enlistDate.value) || 0));
-    const housingStage = housingStages.findIndex(id => document.getElementById(id).checked);
-    const latestStage = Math.max(dateStage, housingStage);
-    const showAll = document.getElementById('show-all-milestones').checked;
-    const steps = [0, 1, 2, 3];
-    if (latestStage >= 2 || document.getElementById('event-track-check').checked || showAll) {
-        steps.push(4, 5);
+// ---------- מעבר בין שאלות ----------
+
+// בודקת אם צריך להציג שאלה מסוימת, לפי התשובות הקודמות.
+// כך נדלג על שאלות על שלבים שהפרח עוד לא הגיע אליהם.
+function isStepVisible(step) {
+    let latestStage = 0;
+    if (enlistDate.value !== "") {
+        latestStage = getStageByMonths(getElapsedMonths());
     }
-    if (latestStage >= 2 || showAll) {
-        steps.push(6);
+    if (getHomeStage() > latestStage) {
+        latestStage = getHomeStage();
     }
-    if (latestStage >= 3 || showAll) {
-        steps.push(7);
+    const showAll = document.getElementById("show-all-milestones").checked;
+    const passedTrackCheck = document.getElementById("event-track-check").checked;
+
+    if (step === 4) { // שאלת המגמה
+        return latestStage >= 2 || passedTrackCheck || showAll;
     }
-    steps.push(8);
-    return steps;
+    if (step === 5 || step === 6) { // ראשוני והשכלה
+        return latestStage >= 2 || showAll;
+    }
+    if (step === 7) { // מתקדם
+        return latestStage >= 3 || showAll;
+    }
+    return true; // שאר השאלות מוצגות תמיד
 }
 
-function updateSummary(steps) {
-    const details = new FormData(quizForm);
-    const summary = document.getElementById('summary');
-    const milestones = steps.flatMap(index =>
-        Array.from(quizSteps[index].querySelectorAll('input[name="events"]:checked'))
-    );
-    const track = steps.includes(4) ? details.get('track') : null;
-    const lines = [
-        'חודש הגיוס: ' + enlistDate.value,
-        'מספר קורס: ' + (courseNumber.value || 'לא ידוע'),
-        'מגמה: ' + (track || 'לא ידועה'),
-        'אירועים שסומנו: ' + (milestones.map(event => event.value).join(', ') || 'לא סומנו')
-    ];
-    summary.replaceChildren();
-    for (const line of lines) {
-        const paragraph = document.createElement('p');
-        paragraph.textContent = line;
-        summary.append(paragraph);
+// מציגה את השאלה המבוקשת ומסתירה את כל השאר
+function showStep(step) {
+    currentStep = step;
+    for (let i = 0; i < totalSteps; i++) {
+        const section = document.getElementById("step-" + (i + 1));
+        if (i === step) {
+            section.classList.remove("hidden");
+        } else {
+            section.classList.add("hidden");
+        }
+    }
+    updateProgress();
+    if (step === totalSteps - 1) {
+        updateSummary();
     }
 }
 
-function showStep(index) {
-    currentStep = index;
-    const steps = visibleSteps();
-    quizSteps.forEach((step, stepIndex) => {
-        step.classList.toggle('hidden', stepIndex !== index);
-        step.querySelectorAll('input').forEach(input => {
-            input.disabled = !steps.includes(stepIndex);
-        });
-    });
-    const progress = document.getElementById('quiz-progress');
-    progress.max = steps.length;
-    progress.value = steps.indexOf(index) + 1;
-    document.getElementById('step-counter').textContent = 'שאלה ' + progress.value + ' מתוך ' + progress.max;
-    if (index === 8) {
-        updateSummary(steps);
+// מעדכנת את מד ההתקדמות: "שאלה X מתוך Y" (סופרים רק שאלות שמוצגות)
+function updateProgress() {
+    let visibleCount = 0;
+    let position = 0;
+    for (let i = 0; i < totalSteps; i++) {
+        if (isStepVisible(i)) {
+            visibleCount++;
+            if (i <= currentStep) {
+                position++;
+            }
+        }
     }
-    const heading = quizSteps[index].querySelector('h2, legend');
-    heading.tabIndex = -1;
-    heading.focus();
+    const progress = document.getElementById("quiz-progress");
+    progress.max = visibleCount;
+    progress.value = position;
+    document.getElementById("step-counter").innerHTML = "שאלה " + position + " מתוך " + visibleCount;
 }
 
+// עוברת לשאלה הבאה (direction = 1) או הקודמת (direction = -1), ומדלגת על שאלות מוסתרות
 function moveStep(direction) {
-    if (direction > 0 && currentStep === 0 && !validateDetails()) {
-        quizForm.querySelector('[aria-invalid="true"]').focus();
-        return;
+    if (direction === 1 && currentStep === 0 && !validateDetails()) {
+        return; // לא ממשיכים עד שהשאלה הראשונה תקינה
     }
-    const steps = visibleSteps();
-    showStep(steps[steps.indexOf(currentStep) + direction]);
+    let nextStep = currentStep + direction;
+    while (!isStepVisible(nextStep)) {
+        nextStep = nextStep + direction;
+    }
+    showStep(nextStep);
 }
 
-function assessProgress() {
-    const months = getElapsedMonths(enlistDate.value);
-    const dateStage = getStageIndex(months);
-    const evidence = Array.from(quizForm.querySelectorAll('[data-stage]:checked:not(:disabled)'));
-    let earliestStage = 0;
-    for (const milestone of evidence) {
-        earliestStage = Math.max(earliestStage, Number(milestone.dataset.stage));
+// ---------- סיכום וחישוב ----------
+
+// מחזירה את המגמה שנבחרה, או "לא ידועה" אם שאלת המגמה דולגה
+function getTrack() {
+    const trackIds = ["track-fighter", "track-navigator", "track-helicopter", "track-transport"];
+    if (!isStepVisible(4)) {
+        return "לא ידועה";
     }
-    const home = quizForm.querySelector('input[name="home"]:checked');
-    const homeStage = home ? housingStages.indexOf(home.id) : -1;
-    const homeLastStage = homeStage === 3 ? 4 : homeStage;
-    const conflictingHome = homeStage >= 0 &&
-        (dateStage < homeStage || dateStage > homeLastStage || earliestStage > homeLastStage);
-    const trackInput = quizForm.querySelector('input[name="track"]:checked:not(:disabled)');
+    for (let i = 0; i < trackIds.length; i++) {
+        const radio = document.getElementById(trackIds[i]);
+        if (radio.checked) {
+            return radio.value;
+        }
+    }
+    return "לא ידועה";
+}
+
+// מחזירה רשימה של כל האירועים שסומנו (רק משאלות שהוצגו)
+function getCheckedEvents() {
+    const checked = [];
+    for (let stage = 0; stage < stageEvents.length; stage++) {
+        if (isStepVisible(stageEventStep[stage])) {
+            for (let i = 0; i < stageEvents[stage].length; i++) {
+                const box = document.getElementById(stageEvents[stage][i]);
+                if (box.checked) {
+                    checked.push(box.value);
+                }
+            }
+        }
+    }
+    return checked;
+}
+
+// מחזירה את השלב הכי מאוחר שיש בו אירוע מסומן (0 אם לא סומן כלום)
+function getEventsStage() {
+    let latest = 0;
+    for (let stage = 0; stage < stageEvents.length; stage++) {
+        if (isStepVisible(stageEventStep[stage])) {
+            for (let i = 0; i < stageEvents[stage].length; i++) {
+                if (document.getElementById(stageEvents[stage][i]).checked) {
+                    latest = stage;
+                }
+            }
+        }
+    }
+    return latest;
+}
+
+// כותבת את סיכום התשובות בשלב האחרון של השאלון
+function updateSummary() {
+    let events = getCheckedEvents().join(", ");
+    if (events === "") {
+        events = "לא סומנו";
+    }
+    let course = courseNumber.value;
+    if (course === "") {
+        course = "לא ידוע";
+    }
+    document.getElementById("summary").innerHTML =
+        "<p>חודש הגיוס: " + enlistDate.value + "</p>" +
+        "<p>מספר קורס: " + course + "</p>" +
+        "<p>מגמה: " + getTrack() + "</p>" +
+        "<p>אירועים שסומנו: " + events + "</p>";
+}
+
+// מחשבת את השלב של הפרח לפי התאריך, האירועים והמגורים, ובודקת אם יש סתירה
+function assessProgress() {
+    const months = getElapsedMonths();
+    const dateStage = getStageByMonths(months);
+    const eventsStage = getEventsStage();
+    const homeStage = getHomeStage();
+
+    // השלב הסופי = השלב הכי מאוחר מבין שלושת הרמזים
+    const stage = Math.max(dateStage, eventsStage, homeStage);
+
+    // סתירה: אירוע משלב מאוחר יותר ממה שהתאריך מאפשר, או מגורים שלא מתאימים
+    let homeLastStage = homeStage;
+    if (homeStage === 3) {
+        homeLastStage = 4; // הרודס השכלה = מבואות וגם מסלולים
+    }
+    let conflict = eventsStage > dateStage;
+    if (homeStage >= 0 && (dateStage < homeStage || dateStage > homeLastStage || eventsStage > homeLastStage)) {
+        conflict = true;
+    }
+
+    const finished = isStepVisible(7) && document.getElementById("event-wings").checked;
+
     return {
-        enlistDate: enlistDate.value,
-        months,
-        stage: Math.max(dateStage, earliestStage, homeStage),
-        track: trackInput ? trackInput.value : 'לא ידועה',
-        finished: document.getElementById('event-wings').matches(':checked:not(:disabled)'),
-        conflict: conflictingHome || earliestStage > dateStage
+        months: months,
+        stage: stage,
+        track: getTrack(),
+        finished: finished,
+        conflict: conflict
     };
 }
 
+// מציגה את תוצאת האבחון במקום הטופס
 function showResult() {
-    localStorage.setItem(assessmentKey(), JSON.stringify(pendingAssessment));
-    mismatch.classList.add('hidden');
-    quizForm.classList.add('hidden');
-    result.classList.remove('hidden');
-    const { stage, months, track, finished } = pendingAssessment;
-    document.getElementById('result-stage').textContent = finished ? 'סיום הקורס' : stageNames[stage];
-    document.getElementById('result-text').textContent =
-        months + ' חודשים מהגיוס · מגמה: ' + track;
-    document.getElementById('result-link').href = 'stage.html?stage=' + stage;
-    result.focus();
+    mismatch.classList.add("hidden");
+    quizForm.classList.add("hidden");
+    result.classList.remove("hidden");
+
+    let stageText = stageNames[finalAssessment.stage];
+    let mapStage = finalAssessment.stage;
+    if (finalAssessment.finished) {
+        stageText = "סיום הקורס";
+        mapStage = 6; // 6 = כל השלבים הושלמו
+    }
+    document.getElementById("result-stage").innerHTML = stageText;
+    document.getElementById("result-text").innerHTML =
+        finalAssessment.months + " חודשים מהגיוס · מגמה: " + finalAssessment.track;
+
+    // הקישורים מעבירים את מספר השלב בכתובת, כדי שהעמוד הבא יידע איזה שלב להציג
+    document.getElementById("result-link").href = "stage.html?stage=" + finalAssessment.stage;
+    document.getElementById("result-map-link").href = "map.html?stage=" + mapStage;
 }
 
+// שליחת הטופס: מחשבים את המיקום, ואם יש סתירה מציגים חלון הבהרה
 function submitQuiz(event) {
     event.preventDefault();
-    if (currentStep < 8) {
+
+    // לחיצה על Enter באמצע השאלון שולחת את הטופס - במקרה כזה רק עוברים לשאלה הבאה
+    if (currentStep < totalSteps - 1) {
         moveStep(1);
         return;
     }
-    pendingAssessment = assessProgress();
-    if (!pendingAssessment.conflict) {
+
+    finalAssessment = assessProgress();
+
+    if (finalAssessment.conflict) {
+        quizForm.classList.add("hidden");
+        document.getElementById("mismatch-text").innerHTML =
+            "מועד הגיוס, המגורים או האירועים שסימנתם מצביעים על שלבים שונים. " +
+            "אפשר לתקן או להמשיך עם ההערכה שלנו: " + stageNames[finalAssessment.stage] + ".";
+        mismatch.classList.remove("hidden");
+    } else {
         showResult();
-        return;
     }
-    quizForm.classList.add('hidden');
-    document.getElementById('mismatch-text').textContent =
-        'מועד הגיוס, המגורים או האירועים שסימנתם מצביעים על שלבים שונים. אפשר לתקן או להמשיך עם ההערכה: ' +
-        stageNames[pendingAssessment.stage] + '.';
-    mismatch.classList.remove('hidden');
-    mismatch.focus();
 }
 
-quizForm.addEventListener('submit', submitQuiz);
-quizForm.querySelectorAll('.next-btn').forEach(button => {
-    button.addEventListener('click', function () { moveStep(1); });
-});
-quizForm.querySelectorAll('.back-btn').forEach(button => {
-    button.addEventListener('click', function () { moveStep(-1); });
-});
-document.getElementById('fix-btn').addEventListener('click', function () {
-    mismatch.classList.add('hidden');
-    quizForm.classList.remove('hidden');
+// "תקנו את התשובות": חוזרים לטופס, לשאלה הראשונה
+function fixAnswers() {
+    mismatch.classList.add("hidden");
+    quizForm.classList.remove("hidden");
     showStep(0);
-});
-document.getElementById('continue-btn').addEventListener('click', showResult);
+}
+
+// ---------- חיבור הכפתורים לפונקציות ----------
+
+const nextButtons = document.getElementsByClassName("next-btn");
+for (let i = 0; i < nextButtons.length; i++) {
+    nextButtons[i].addEventListener("click", function () {
+        moveStep(1);
+    });
+}
+
+const backButtons = document.getElementsByClassName("back-btn");
+for (let i = 0; i < backButtons.length; i++) {
+    backButtons[i].addEventListener("click", function () {
+        moveStep(-1);
+    });
+}
+
+quizForm.addEventListener("submit", submitQuiz);
+document.getElementById("fix-btn").addEventListener("click", fixAnswers);
+document.getElementById("continue-btn").addEventListener("click", showResult);
+
+showStep(0);

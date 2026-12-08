@@ -218,7 +218,7 @@ textarea {
     resize: vertical;
 }
 
-form [aria-invalid="true"] {
+form .invalid {
     border-color: var(--red);
 }
 
@@ -498,19 +498,20 @@ form [aria-invalid="true"] {
     max-width: 40rem;
 }
 
-/* Mobile layout. Enable collapse when the menu button reports its state. */
+/* Mobile layout. The menu is hidden until the ☰ button adds the "open" class (main.js). */
 @media (max-width: 42rem) {
     #main-nav {
         flex-basis: 100%;
+        display: none;
     }
 
-    .menu-btn[aria-expanded] {
+    #main-nav.open {
+        display: flex;
+    }
+
+    .menu-btn {
         display: inline-flex;
         align-items: center;
-    }
-
-    .menu-btn[aria-expanded="false"] + #main-nav {
-        display: none;
     }
 
     .hero, .forms-area, .features, #tips-list {

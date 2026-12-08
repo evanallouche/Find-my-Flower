@@ -1,28 +1,72 @@
+// דף הבית: כפתור התחלת האבחון וטופסי ההתחברות וההרשמה.
+// בחלק ב אין שרת, לכן ההתחברות רק בודקת את השדות ומעבירה לשאלון.
+// בחלק ג השרת יבדוק את המשתמש וישמור את התוצאה שלו.
+
 function startAssessment() {
-    location.href = savedAssessment() ? 'map.html' : 'quiz.html';
+    window.location.href = "quiz.html";
 }
 
-function signIn(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const prefix = form.id === 'register-form' ? 'register' : 'login';
-    const username = document.getElementById(prefix + '-username').value.trim();
-    const password = document.getElementById(prefix + '-password').value;
-    document.getElementById(prefix + '-username-error').textContent = username ? '' : 'הזינו שם משתמש.';
-    document.getElementById(prefix + '-password-error').textContent = password.trim() ? '' : 'הזינו סיסמה.';
-    let confirmationMatches = true;
-    if (prefix === 'register') {
-        confirmationMatches = password === document.getElementById('register-confirm').value;
-        document.getElementById('register-confirm-error').textContent =
-            confirmationMatches ? '' : 'הסיסמאות אינן תואמות.';
+// כותבת הודעת שגיאה מתחת לשדה (או מוחקת אותה אם message ריק)
+function showError(errorId, message) {
+    document.getElementById(errorId).innerHTML = message;
+}
+
+// בדיקת טופס ההתחברות
+function checkLogin(event) {
+    event.preventDefault(); // מונע מהטופס להישלח ולרענן את העמוד
+
+    const username = document.getElementById("login-username").value.trim();
+    const password = document.getElementById("login-password").value.trim();
+    let isValid = true;
+
+    showError("login-username-error", "");
+    showError("login-password-error", "");
+
+    if (username === "") {
+        showError("login-username-error", "הזינו שם משתמש.");
+        isValid = false;
     }
-    if (username && password.trim() && confirmationMatches) {
-        // Part B demo. The form starts a local session without storing the password.
-        sessionStorage.setItem('flower-user', username);
+    if (password === "") {
+        showError("login-password-error", "הזינו סיסמה.");
+        isValid = false;
+    }
+
+    if (isValid) {
         startAssessment();
     }
 }
 
-document.getElementById('start-btn').addEventListener('click', startAssessment);
-document.getElementById('login-form').addEventListener('submit', signIn);
-document.getElementById('register-form').addEventListener('submit', signIn);
+// בדיקת טופס ההרשמה
+function checkRegister(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("register-username").value.trim();
+    const password = document.getElementById("register-password").value.trim();
+    const confirm = document.getElementById("register-confirm").value.trim();
+    let isValid = true;
+
+    showError("register-username-error", "");
+    showError("register-password-error", "");
+    showError("register-confirm-error", "");
+
+    if (username === "") {
+        showError("register-username-error", "הזינו שם משתמש.");
+        isValid = false;
+    }
+    if (password === "") {
+        showError("register-password-error", "הזינו סיסמה.");
+        isValid = false;
+    }
+    if (password !== confirm) {
+        showError("register-confirm-error", "הסיסמאות אינן תואמות.");
+        isValid = false;
+    }
+
+    if (isValid) {
+        startAssessment();
+    }
+}
+
+document.getElementById("start-btn").addEventListener("click", startAssessment);
+document.getElementById("login-form").addEventListener("submit", checkLogin);
+document.getElementById("register-form").addEventListener("submit", checkRegister);

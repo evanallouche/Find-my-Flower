@@ -1,86 +1,144 @@
-const stageSelect = document.getElementById('stage-select');
-const infoSection = document.getElementById('info-section');
-const tipsSection = document.getElementById('tips-section');
-const infoTab = document.getElementById('tab-info');
-const tipsTab = document.getElementById('tab-tips');
-const tipList = document.getElementById('tips-list');
-const tipForm = document.getElementById('tip-form');
-const tipMessage = document.getElementById('tip-message');
-const savedTips = readLocalData('flower-tips', []);
+// עמוד המידע על השלב: בחירת שלב, מעבר בין לשוניות, סינון הטיפים לפי השלב
+// והוספת טיפ חדש. בחלק ב הטיפ מתווסף רק לעמוד, ובחלק ג הוא יישמר בשרת.
 
-function appendTip(tip) {
-    const card = document.createElement('article');
-    card.className = 'card tip stage-' + tip.stage;
-    const content = document.createElement('p');
-    content.textContent = tip.text;
-    const author = document.createElement('p');
-    author.className = 'tip-author';
-    author.textContent = tip.name;
-    card.append(content, author);
-    tipList.append(card);
+const stageSelect = document.getElementById("stage-select");
+const infoSection = document.getElementById("info-section");
+const tipsSection = document.getElementById("tips-section");
+const infoTab = document.getElementById("tab-info");
+const tipsTab = document.getElementById("tab-tips");
+const tipsList = document.getElementById("tips-list");
+const tipForm = document.getElementById("tip-form");
+const tipMessage = document.getElementById("tip-message");
+const numberOfStages = 6;
+
+// אם הגענו מהמפה או מהשאלון, הכתובת כוללת את השלב (למשל stage.html?stage=2)
+const stageFromUrl = new URLSearchParams(window.location.search).get("stage");
+if (stageFromUrl !== null && stageFromUrl >= 0 && stageFromUrl <= 5) {
+    stageSelect.value = stageFromUrl;
 }
 
+// מציגה את המידע ואת הטיפים של השלב שנבחר בלבד
 function updateStage() {
     const stage = stageSelect.value;
-    infoSection.querySelectorAll('.stage-info').forEach(article => {
-        article.classList.toggle('hidden', article.id !== 'info-' + stage);
-    });
-    let hasTips = false;
-    tipList.querySelectorAll('.tip').forEach(card => {
-        const matchesStage = card.classList.contains('stage-' + stage);
-        card.classList.toggle('hidden', !matchesStage);
-        hasTips = hasTips || matchesStage;
-    });
-    document.getElementById('no-tips').classList.toggle('hidden', hasTips);
+
+    // מידע: מציגים רק את הכרטיס של השלב שנבחר
+    for (let i = 0; i < numberOfStages; i++) {
+        const article = document.getElementById("info-" + i);
+        if (String(i) === stage) {
+            article.classList.remove("hidden");
+        } else {
+            article.classList.add("hidden");
+        }
+    }
+
+    // טיפים: כל טיפ מסומן במחלקה של השלב שלו (stage-0 עד stage-5)
+    const tips = tipsList.getElementsByClassName("tip");
+    let tipsFound = 0;
+    for (let i = 0; i < tips.length; i++) {
+        if (tips[i].classList.contains("stage-" + stage)) {
+            tips[i].classList.remove("hidden");
+            tipsFound++;
+        } else {
+            tips[i].classList.add("hidden");
+        }
+    }
+
+    // אם אין טיפים לשלב - מציגים הודעה
+    const noTips = document.getElementById("no-tips");
+    if (tipsFound === 0) {
+        noTips.classList.remove("hidden");
+    } else {
+        noTips.classList.add("hidden");
+    }
 }
 
-function showTips(visible) {
-    infoSection.classList.toggle('hidden', visible);
-    tipsSection.classList.toggle('hidden', !visible);
-    infoTab.classList.toggle('active', !visible);
-    tipsTab.classList.toggle('active', visible);
-    infoTab.setAttribute('aria-pressed', String(!visible));
-    tipsTab.setAttribute('aria-pressed', String(visible));
+// מעבר בין הלשוניות: showTips = true מציג את הטיפים, false מציג את המידע
+function showTab(showTips) {
+    if (showTips) {
+        infoSection.classList.add("hidden");
+        tipsSection.classList.remove("hidden");
+        infoTab.classList.remove("active");
+        tipsTab.classList.add("active");
+    } else {
+        infoSection.classList.remove("hidden");
+        tipsSection.classList.add("hidden");
+        infoTab.classList.add("active");
+        tipsTab.classList.remove("active");
+    }
 }
 
-function validateTipField(id, error) {
-    const field = document.getElementById(id);
-    const value = field.value.trim();
-    document.getElementById(id + '-error').textContent = value ? '' : error;
-    field.setAttribute('aria-invalid', String(!value));
-    return value;
+// מציגה הודעת שגיאה ליד השדה ומסמנת אותו באדום (או מנקה אם אין שגיאה)
+function setFieldError(field, errorId, message) {
+    document.getElementById(errorId).innerHTML = message;
+    if (message === "") {
+        field.classList.remove("invalid");
+    } else {
+        field.classList.add("invalid");
+    }
 }
 
+// יוצרת כרטיס טיפ חדש ומוסיפה אותו לרשימה
+function addTipCard(name, text, stage) {
+    const card = document.createElement("article");
+    card.className = "card tip stage-" + stage;
+
+    // textContent (ולא innerHTML) כדי שטקסט שהמשתמש כתב לא ירוץ כקוד
+    const content = document.createElement("p");
+    content.textContent = '"' + text + '"';
+    const author = document.createElement("p");
+    author.className = "tip-author";
+    author.textContent = "- " + name;
+
+    card.appendChild(content);
+    card.appendChild(author);
+    tipsList.appendChild(card);
+}
+
+// שליחת טיפ: בדיקת השדות, ואם הכל תקין - הוספת הטיפ לרשימה
 function submitTip(event) {
     event.preventDefault();
-    const name = validateTipField('tip-name', 'הזינו שם משפחה.');
-    const text = validateTipField('tip-text', 'כתבו טיפ לפני השליחה.');
-    tipMessage.textContent = '';
-    if (!name || !text) {
-        tipForm.querySelector('[aria-invalid="true"]').focus();
-        return;
+
+    const nameField = document.getElementById("tip-name");
+    const textField = document.getElementById("tip-text");
+    const name = nameField.value.trim();
+    const text = textField.value.trim();
+    tipMessage.innerHTML = "";
+
+    let nameError = "";
+    if (name === "") {
+        nameError = "הזינו שם משפחה.";
+    } else if (name.length < 2) {
+        nameError = "שם המשפחה צריך להכיל לפחות 2 תווים.";
     }
-    const tip = { stage: stageSelect.value, name, text };
-    savedTips.push(tip);
-    localStorage.setItem('flower-tips', JSON.stringify(savedTips));
-    appendTip(tip);
-    tipForm.reset();
-    updateStage();
-    tipMessage.textContent = 'הטיפ נוסף לשלב ונשמר בדפדפן הזה.';
+    setFieldError(nameField, "tip-name-error", nameError);
+
+    let textError = "";
+    if (text === "") {
+        textError = "כתבו טיפ לפני השליחה.";
+    } else if (text.length < 10) {
+        textError = "הטיפ קצר מדי. כתבו לפחות 10 תווים.";
+    }
+    setFieldError(textField, "tip-text-error", textError);
+
+    if (nameError === "" && textError === "") {
+        addTipCard(name, text, stageSelect.value);
+        tipForm.reset();
+        updateStage();
+        tipMessage.innerHTML = "תודה! הטיפ נוסף לשלב.";
+    }
 }
 
-const requestedStage = new URLSearchParams(location.search).get('stage');
-if (/^[0-5]$/.test(requestedStage)) {
-    stageSelect.value = requestedStage;
-}
-savedTips.forEach(appendTip);
-stageSelect.addEventListener('change', function () {
-    history.replaceState(null, '', '?stage=' + stageSelect.value);
-    tipMessage.textContent = '';
+stageSelect.addEventListener("change", function () {
+    tipMessage.innerHTML = "";
     updateStage();
 });
-infoTab.addEventListener('click', function () { showTips(false); });
-tipsTab.addEventListener('click', function () { showTips(true); });
-tipForm.addEventListener('submit', submitTip);
+infoTab.addEventListener("click", function () {
+    showTab(false);
+});
+tipsTab.addEventListener("click", function () {
+    showTab(true);
+});
+tipForm.addEventListener("submit", submitTip);
+
 updateStage();
-showTips(false);
+showTab(false);
