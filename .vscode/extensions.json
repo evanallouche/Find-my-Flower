@@ -3,6 +3,7 @@
         "anthropic.claude-code",
         "redhat.java",
         "ms-vscode.live-server",
-        "ms-edgedevtools.vscode-edge-devtools"
+        "ms-edgedevtools.vscode-edge-devtools",
+        "tomoki1207.pdf"
     ]
 }

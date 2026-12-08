@@ -15,7 +15,7 @@
         <button type="button" id="menu-btn" class="menu-btn">☰</button>
         <nav id="main-nav">
             <a href="index.html">דף הבית</a>
-            <a href="map.html">המסלול שלי</a>
+            <a href="map.html">מפת המסלול</a>
             <a href="about.html">אודות</a>
             <a href="index.html#login">התחברות</a>
         </nav>
@@ -23,36 +23,111 @@
 
     <main>
 
-        <!-- פרופיל הפרח: הנתונים יוצגו כאן באמצעות JavaScript -->
-        <section class="card profile">
-            <!-- מקום לתמונה: תמונת פרופיל -->
-            <div class="image-placeholder small">תמונת פרופיל</div>
-            <div>
-                <h2>פרופיל הפרח: <span id="profile-name">-</span></h2>
-                <p>פז"ם: <span id="profile-pazam">-</span></p>
-                <p>מגמה: <span id="profile-track">-</span></p>
-                <p>תאריך גיוס: <span id="profile-date">-</span></p>
-            </div>
+        <!-- פתיחה: הסבר כללי על מבנה הקורס -->
+        <section class="intro">
+            <h1>מפת המסלול של פרח טיס</h1>
+            <p>קורס הטיס נמשך כ-3 שנים ומחולק ל-6 שלבים מרכזיים. בכל שלב הפרח לומד, טס ועובר אירועים אחרים.
+               החליקו על הסליידר לפי הפז"ם (כמה זמן עבר מהגיוס) וגלו באיזה שלב הפרח נמצא ומה הוא עובר באותה תקופה.</p>
         </section>
 
-        <!-- ציר הזמן: 6 שלבי הקורס, כל שלב הוא כפתור -->
-        <section>
-            <h1>מפת המסלול האישית</h1>
+        <!-- הסליידר: גוררים את הידית לאורך 36 חודשי הקורס,
+             והמידע שמתחת מתעדכן לפי הפז"ם שנבחר -->
+        <section class="card route-slider">
+            <h2>החליקו לאורך המסלול</h2>
+
+            <label for="pazam-slider">פז"ם: <output id="pazam-output" for="pazam-slider">חודש 1</output></label>
+            <input type="range" id="pazam-slider" name="pazam" min="1" max="36" value="1" step="1" list="stage-marks">
+
+            <!-- סימונים על הסליידר: החודש שבו מתחיל כל שלב -->
+            <datalist id="stage-marks">
+                <option value="1" label="מכין"></option>
+                <option value="4" label="בסיסי"></option>
+                <option value="8" label="ראשוני"></option>
+                <option value="13" label="מבואות"></option>
+                <option value="19" label="מסלולים"></option>
+                <option value="28" label="מתקדם"></option>
+            </datalist>
+
+            <!-- שמות השלבים מתחת לסליידר: לחיצה על שלב מקפיצה את הסליידר לתחילתו.
+                 שלבים שעברו יסומנו כהושלמו והשלב הנוכחי יודגש -->
             <ol class="timeline">
-                <li><button type="button" class="stage-btn" id="stage-0">מכין</button></li>
+                <li><button type="button" class="stage-btn current" id="stage-0">מכין</button></li>
                 <li><button type="button" class="stage-btn" id="stage-1">בסיסי</button></li>
                 <li><button type="button" class="stage-btn" id="stage-2">ראשוני</button></li>
                 <li><button type="button" class="stage-btn" id="stage-3">מבואות</button></li>
                 <li><button type="button" class="stage-btn" id="stage-4">מסלולים</button></li>
                 <li><button type="button" class="stage-btn" id="stage-5">מתקדם</button></li>
             </ol>
-        </section>
 
-        <!-- פרטי השלב שנבחר: מתעדכן בלחיצה על שלב בציר הזמן -->
-        <section id="stage-details" class="card">
-            <h2 id="details-title">בחרו שלב בציר הזמן</h2>
-            <p id="details-text">לחצו על אחד השלבים כדי לראות עליו מידע קצר.</p>
-            <a href="stage.html" class="btn">למידע המלא ולטיפים מהקהילה</a>
+            <!-- המידע על השלב: מוצג רק השלב שמתאים למיקום הסליידר, השאר מוסתרים -->
+            <div id="slides">
+                <article id="slide-0" class="stage-slide">
+                    <p class="stage-pazam">פז"ם: חודשים 1-3</p>
+                    <h3>שלב 1: מכין</h3>
+                    <p>תחילת הדרך. הפרח מתגייס, עובר טירונות ומתחיל ללמוד את יסודות התעופה בכיתה.</p>
+                    <ul>
+                        <li>טירונות ומסע השבעה</li>
+                        <li>לימודים עיוניים ראשונים</li>
+                        <li>אימוני כושר והסתגלות לחיים בבסיס</li>
+                    </ul>
+                    <a href="stage.html?stage=0" class="btn">למידע המלא ולטיפים</a>
+                </article>
+                <article id="slide-1" class="stage-slide hidden">
+                    <p class="stage-pazam">פז"ם: חודשים 4-7</p>
+                    <h3>שלב 2: בסיסי</h3>
+                    <p>הטיסות הראשונות. בשלב הזה מתברר אם לפרח יש את היכולת להמשיך בקורס.</p>
+                    <ul>
+                        <li>טיסות ראשונות במטוס אימון</li>
+                        <li>צ'קים - טיסות מבחן מול מדריך</li>
+                        <li>קורס צניחה</li>
+                    </ul>
+                    <a href="stage.html?stage=1" class="btn">למידע המלא ולטיפים</a>
+                </article>
+                <article id="slide-2" class="stage-slide hidden">
+                    <p class="stage-pazam">פז"ם: חודשים 8-12</p>
+                    <h3>שלב 3: ראשוני</h3>
+                    <p>הפרח משובץ למגמה (קרב, נווטים, מסוקים או מכוננים) ומתחיל להתמקצע בה.</p>
+                    <ul>
+                        <li>שיבוץ למגמה</li>
+                        <li>טיסות לפי המגמה</li>
+                        <li>סדרת מילוט</li>
+                    </ul>
+                    <a href="stage.html?stage=2" class="btn">למידע המלא ולטיפים</a>
+                </article>
+                <article id="slide-3" class="stage-slide hidden">
+                    <p class="stage-pazam">פז"ם: חודשים 13-18</p>
+                    <h3>שלב 4: מבואות</h3>
+                    <p>היכרות מעמיקה עם הכלי שהפרח יטיס, לצד לימודים אקדמיים.</p>
+                    <ul>
+                        <li>טיסות מורכבות יותר במגמה</li>
+                        <li>לימודים אקדמיים לתואר</li>
+                        <li>מבחנים וצ'קים נוספים</li>
+                    </ul>
+                    <a href="stage.html?stage=3" class="btn">למידע המלא ולטיפים</a>
+                </article>
+                <article id="slide-4" class="stage-slide hidden">
+                    <p class="stage-pazam">פז"ם: חודשים 19-27</p>
+                    <h3>שלב 5: מסלולים</h3>
+                    <p>השלב הארוך בקורס. הפרח טס הרבה ומתאמן על משימות שדומות לפעילות מבצעית.</p>
+                    <ul>
+                        <li>טיסות בתבנית ובשטח</li>
+                        <li>תרגילים מבצעיים ראשונים</li>
+                        <li>המשך הלימודים האקדמיים</li>
+                    </ul>
+                    <a href="stage.html?stage=4" class="btn">למידע המלא ולטיפים</a>
+                </article>
+                <article id="slide-5" class="stage-slide hidden">
+                    <p class="stage-pazam">פז"ם: חודשים 28-36</p>
+                    <h3>שלב 6: מתקדם</h3>
+                    <p>הישורת האחרונה. הפרח מתכונן להיות טייס או נווט בחיל האוויר.</p>
+                    <ul>
+                        <li>טיסות מבצעיות מתקדמות</li>
+                        <li>סיום התואר</li>
+                        <li>טקס סיום הקורס וקבלת כנפיים</li>
+                    </ul>
+                    <a href="stage.html?stage=5" class="btn">למידע המלא ולטיפים</a>
+                </article>
+            </div>
         </section>
 
     </main>
