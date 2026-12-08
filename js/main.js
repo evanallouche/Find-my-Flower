@@ -21,14 +21,12 @@ function readLocalData(key, fallback) {
     }
 }
 
+// משתמש מחובר שומר תוצאה תחת השם שלו, ומי שלא התחבר שומר כאורח
 function assessmentKey() {
-    return 'flower-assessment-' + sessionStorage.getItem('flower-user');
+    return 'flower-assessment-' + (sessionStorage.getItem('flower-user') || 'guest');
 }
 
 function savedAssessment() {
-    if (!sessionStorage.getItem('flower-user')) {
-        return null;
-    }
     return readLocalData(assessmentKey(), null);
 }
 

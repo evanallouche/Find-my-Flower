@@ -1,11 +1,4 @@
-const startMessage = document.getElementById('start-message');
-
 function startAssessment() {
-    if (!sessionStorage.getItem('flower-user')) {
-        startMessage.textContent = 'כדי להתחיל, התחברו או הירשמו למטה.';
-        document.getElementById('login-username').focus();
-        return;
-    }
     location.href = savedAssessment() ? 'map.html' : 'quiz.html';
 }
 
@@ -33,6 +26,3 @@ function signIn(event) {
 document.getElementById('start-btn').addEventListener('click', startAssessment);
 document.getElementById('login-form').addEventListener('submit', signIn);
 document.getElementById('register-form').addEventListener('submit', signIn);
-if (new URLSearchParams(location.search).has('start')) {
-    startAssessment();
-}

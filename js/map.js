@@ -22,7 +22,7 @@ function updateMap() {
 
 if (assessment) {
     document.getElementById('map-summary').textContent =
-        assessment.name + ' · ' + assessment.months + ' חודשים מהגיוס · מגמה: ' + assessment.track +
+        assessment.months + ' חודשים מהגיוס · מגמה: ' + assessment.track +
         (assessment.finished ? ' · הקורס הושלם' : ' · שלב משוער: ' + stageButtons[assessment.stage].textContent);
     slider.value = Math.max(assessment.months + 1, assessment.stage * monthsPerStage + 1);
 }

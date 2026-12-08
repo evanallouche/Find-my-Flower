@@ -1,7 +1,6 @@
 const quizForm = document.getElementById('quiz-form');
 const quizSteps = Array.from(quizForm.querySelectorAll('.step'));
 const enlistDate = document.getElementById('enlist-date');
-const flowerName = document.getElementById('flower-name');
 const courseNumber = document.getElementById('course-number');
 const stageNames = ['מכין', 'בסיסי', 'ראשוני', 'מבואות', 'מסלולים', 'מתקדם'];
 const housingStages = ['home-giladim', 'home-hiltons', 'home-herods-flight', 'home-herods-study'];
@@ -27,13 +26,10 @@ function validateDetails() {
         dateError = 'תאריך הגיוס חייב להיות בטווח של שלוש השנים האחרונות.';
     }
     const validDate = showFieldError(enlistDate, 'date-error', dateError);
-    const validName = showFieldError(
-        flowerName, 'name-error', flowerName.value.trim() ? '' : 'הזינו את שם הפרח.'
-    );
     const validCourse = showFieldError(
         courseNumber, 'course-error', courseNumber.validity.valid ? '' : 'הזינו מספר קורס שלם וחיובי.'
     );
-    return validDate && validName && validCourse;
+    return validDate && validCourse;
 }
 
 function visibleSteps() {
@@ -63,7 +59,6 @@ function updateSummary(steps) {
     );
     const track = steps.includes(4) ? details.get('track') : null;
     const lines = [
-        'שם הפרח: ' + flowerName.value.trim(),
         'חודש הגיוס: ' + enlistDate.value,
         'מספר קורס: ' + (courseNumber.value || 'לא ידוע'),
         'מגמה: ' + (track || 'לא ידועה'),
@@ -122,7 +117,6 @@ function assessProgress() {
         (dateStage < homeStage || dateStage > homeLastStage || earliestStage > homeLastStage);
     const trackInput = quizForm.querySelector('input[name="track"]:checked:not(:disabled)');
     return {
-        name: flowerName.value.trim(),
         enlistDate: enlistDate.value,
         months,
         stage: Math.max(dateStage, earliestStage, homeStage),
@@ -137,10 +131,10 @@ function showResult() {
     mismatch.classList.add('hidden');
     quizForm.classList.add('hidden');
     result.classList.remove('hidden');
-    const { name, stage, months, track, finished } = pendingAssessment;
+    const { stage, months, track, finished } = pendingAssessment;
     document.getElementById('result-stage').textContent = finished ? 'סיום הקורס' : stageNames[stage];
     document.getElementById('result-text').textContent =
-        name + ' · ' + months + ' חודשים מהגיוס · מגמה: ' + track;
+        months + ' חודשים מהגיוס · מגמה: ' + track;
     document.getElementById('result-link').href = 'stage.html?stage=' + stage;
     result.focus();
 }
@@ -164,20 +158,16 @@ function submitQuiz(event) {
     mismatch.focus();
 }
 
-if (!sessionStorage.getItem('flower-user')) {
-    location.replace('index.html?start=1#login');
-} else {
-    quizForm.addEventListener('submit', submitQuiz);
-    quizForm.querySelectorAll('.next-btn').forEach(button => {
-        button.addEventListener('click', function () { moveStep(1); });
-    });
-    quizForm.querySelectorAll('.back-btn').forEach(button => {
-        button.addEventListener('click', function () { moveStep(-1); });
-    });
-    document.getElementById('fix-btn').addEventListener('click', function () {
-        mismatch.classList.add('hidden');
-        quizForm.classList.remove('hidden');
-        showStep(0);
-    });
-    document.getElementById('continue-btn').addEventListener('click', showResult);
-}
+quizForm.addEventListener('submit', submitQuiz);
+quizForm.querySelectorAll('.next-btn').forEach(button => {
+    button.addEventListener('click', function () { moveStep(1); });
+});
+quizForm.querySelectorAll('.back-btn').forEach(button => {
+    button.addEventListener('click', function () { moveStep(-1); });
+});
+document.getElementById('fix-btn').addEventListener('click', function () {
+    mismatch.classList.add('hidden');
+    quizForm.classList.remove('hidden');
+    showStep(0);
+});
+document.getElementById('continue-btn').addEventListener('click', showResult);
