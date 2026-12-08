@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איפה הפרח? - דף הבית</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/home.js" defer></script>
+</head>
+<body>
+
+    <!-- כותרת עליונה ותפריט ניווט - משותפים לכל העמודים -->
+    <header>
+        <a href="index.html" class="logo">איפה הפרח? ✈</a>
+        <button type="button" id="menu-btn" class="menu-btn">☰</button>
+        <nav id="main-nav">
+            <a href="index.html">דף הבית</a>
+            <a href="map.html">המסלול שלי</a>
+            <a href="about.html">אודות</a>
+            <a href="index.html#login">התחברות</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- אזור פתיחה: כותרת, הסבר קצר וכפתור הנעה לפעולה -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>איפה הפרח שלכם עכשיו?</h1>
+                <p>מערכת אינטראקטיבית למעקב אחר מסלול קורס הטיס, מידע וטיפים ממשפחות שכבר עברו את הדרך.</p>
+                <button type="button" id="start-btn" class="btn">התחל אבחון מסלול</button>
+                <!-- כאן תוצג הודעה אם המשתמש לא מחובר -->
+                <p id="start-message" class="message"></p>
+            </div>
+            <!-- מקום לתמונה: מטוס קרב בשקיעה -->
+            <div class="image-placeholder">מקום לתמונת אווירה</div>
+        </section>
+
+        <!-- טופסי התחברות והרשמה -->
+        <section id="login" class="forms-area">
+
+            <div class="card">
+                <h2>התחברות</h2>
+                <form id="login-form">
+                    <label for="login-username">שם משתמש:</label>
+                    <input type="text" id="login-username" name="username">
+                    <p id="login-username-error" class="error"></p>
+
+                    <label for="login-password">סיסמה:</label>
+                    <input type="password" id="login-password" name="password">
+                    <p id="login-password-error" class="error"></p>
+
+                    <button type="submit" class="btn">התחבר</button>
+                    <p id="login-message" class="message"></p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>משתמש חדש?</h2>
+                <p>צרו חשבון חדש כדי לשמור את המעקב ולקבל גישה לכל השירות.</p>
+                <form id="register-form">
+                    <label for="register-username">שם משתמש:</label>
+                    <input type="text" id="register-username" name="username">
+                    <p id="register-username-error" class="error"></p>
+
+                    <label for="register-password">סיסמה:</label>
+                    <input type="password" id="register-password" name="password">
+                    <p id="register-password-error" class="error"></p>
+
+                    <label for="register-confirm">אימות סיסמה:</label>
+                    <input type="password" id="register-confirm" name="confirm">
+                    <p id="register-confirm-error" class="error"></p>
+
+                    <button type="submit" class="btn">הרשמה</button>
+                    <p id="register-message" class="message"></p>
+                </form>
+            </div>
+
+        </section>
+
+        <!-- שלושה יתרונות של האתר -->
+        <section class="features">
+            <article class="feature">
+                <h3>מפה ויזואלית</h3>
+                <p>כל 3 שנות הקורס על ציר זמן אחד.</p>
+            </article>
+            <article class="feature">
+                <h3>הסבר פשוט</h3>
+                <p>תרגום המושגים הצבאיים לשפה ברורה.</p>
+            </article>
+            <article class="feature">
+                <h3>קהילה תומכת</h3>
+                <p>טיפים ממשפחות שכבר עברו את השלב.</p>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- אזור תחתון - משותף לכל העמודים -->
+    <footer>
+        <p>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</p>
+    </footer>
+
+</body>
+</html>

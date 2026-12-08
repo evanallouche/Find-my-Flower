@@ -1,0 +1,8 @@
+{
+    "recommendations": [
+        "anthropic.claude-code",
+        "redhat.java",
+        "ms-vscode.live-server",
+        "ms-edgedevtools.vscode-edge-devtools"
+    ]
+}

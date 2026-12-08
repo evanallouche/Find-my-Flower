@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איפה הפרח? - מפת המסלול</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/map.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">איפה הפרח? ✈</a>
+        <button type="button" id="menu-btn" class="menu-btn">☰</button>
+        <nav id="main-nav">
+            <a href="index.html">דף הבית</a>
+            <a href="map.html">המסלול שלי</a>
+            <a href="about.html">אודות</a>
+            <a href="index.html#login">התחברות</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- פרופיל הפרח: הנתונים יוצגו כאן באמצעות JavaScript -->
+        <section class="card profile">
+            <!-- מקום לתמונה: תמונת פרופיל -->
+            <div class="image-placeholder small">תמונת פרופיל</div>
+            <div>
+                <h2>פרופיל הפרח: <span id="profile-name">-</span></h2>
+                <p>פז"ם: <span id="profile-pazam">-</span></p>
+                <p>מגמה: <span id="profile-track">-</span></p>
+                <p>תאריך גיוס: <span id="profile-date">-</span></p>
+            </div>
+        </section>
+
+        <!-- ציר הזמן: 6 שלבי הקורס, כל שלב הוא כפתור -->
+        <section>
+            <h1>מפת המסלול האישית</h1>
+            <ol class="timeline">
+                <li><button type="button" class="stage-btn" id="stage-0">מכין</button></li>
+                <li><button type="button" class="stage-btn" id="stage-1">בסיסי</button></li>
+                <li><button type="button" class="stage-btn" id="stage-2">ראשוני</button></li>
+                <li><button type="button" class="stage-btn" id="stage-3">מבואות</button></li>
+                <li><button type="button" class="stage-btn" id="stage-4">מסלולים</button></li>
+                <li><button type="button" class="stage-btn" id="stage-5">מתקדם</button></li>
+            </ol>
+        </section>
+
+        <!-- פרטי השלב שנבחר: מתעדכן בלחיצה על שלב בציר הזמן -->
+        <section id="stage-details" class="card">
+            <h2 id="details-title">בחרו שלב בציר הזמן</h2>
+            <p id="details-text">לחצו על אחד השלבים כדי לראות עליו מידע קצר.</p>
+            <a href="stage.html" class="btn">למידע המלא ולטיפים מהקהילה</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</p>
+    </footer>
+
+</body>
+</html>

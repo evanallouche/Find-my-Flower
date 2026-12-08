@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איפה הפרח? - מידע על השלב</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/stage.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">איפה הפרח? ✈</a>
+        <button type="button" id="menu-btn" class="menu-btn">☰</button>
+        <nav id="main-nav">
+            <a href="index.html">דף הבית</a>
+            <a href="map.html">המסלול שלי</a>
+            <a href="about.html">אודות</a>
+            <a href="index.html#login">התחברות</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <a href="map.html">← חזרה למפת המסלול</a>
+
+        <!-- בחירת שלב: בשינוי הבחירה התוכן מתעדכן -->
+        <label for="stage-select">בחרו שלב:</label>
+        <select id="stage-select">
+            <option value="0">מכין</option>
+            <option value="1">בסיסי</option>
+            <option value="2">ראשוני</option>
+            <option value="3">מבואות</option>
+            <option value="4">מסלולים</option>
+            <option value="5">מתקדם</option>
+        </select>
+
+        <h1 id="stage-title">שלב המכין</h1>
+        <p id="stage-time">חודשים 1-6 בקורס</p>
+
+        <!-- לשוניות: מעבר בין מידע כללי לבין לוח הטיפים -->
+        <div class="tabs">
+            <button type="button" id="tab-info" class="tab active">מידע כללי</button>
+            <button type="button" id="tab-tips" class="tab">טיפים מהקהילה</button>
+        </div>
+
+        <!-- לשונית 1: מידע על השלב -->
+        <section id="info-section" class="card">
+            <!-- מקום לתמונה: תמונה מהשלב -->
+            <div class="image-placeholder">מקום לתמונה מהשלב</div>
+            <p id="stage-description">כאן יופיע הסבר על מה שהפרח עובר בשלב הזה.</p>
+            <h2>מה כולל השלב?</h2>
+            <ul id="stage-list">
+                <li>תוכן השלב יופיע כאן</li>
+            </ul>
+        </section>
+
+        <!-- לשונית 2: לוח הטיפים וטופס הוספת טיפ -->
+        <section id="tips-section" class="hidden">
+
+            <h2>טיפים ממשפחות שעברו את השלב</h2>
+            <!-- רשימת הטיפים - טיפים חדשים יתווספו לכאן -->
+            <div id="tips-list">
+                <article class="card tip">
+                    <p>"תהיו זמינים בטלפון בסופי שבוע, זה הזמן שהם הכי צריכים לדבר."</p>
+                    <p class="tip-author">- משפחת כהן</p>
+                </article>
+                <article class="card tip">
+                    <p>"אל תשאלו יותר מדי על הציונים, תנו לו לספר כשהוא רוצה."</p>
+                    <p class="tip-author">- משפחת לוי</p>
+                </article>
+            </div>
+
+            <form id="tip-form" class="card">
+                <h3>שתפו טיפ למשפחות אחרות</h3>
+
+                <label for="tip-name">שם המשפחה:</label>
+                <input type="text" id="tip-name" name="tipName">
+                <p id="tip-name-error" class="error"></p>
+
+                <label for="tip-text">הטיפ שלכם:</label>
+                <textarea id="tip-text" name="tipText" rows="4"></textarea>
+                <p id="tip-text-error" class="error"></p>
+
+                <button type="submit" class="btn">שלח טיפ</button>
+                <p id="tip-message" class="message"></p>
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</p>
+    </footer>
+
+</body>
+</html>
