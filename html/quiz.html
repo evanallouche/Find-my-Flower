@@ -27,26 +27,26 @@
         <p>עונים על שאלה אחת בכל פעם. לפי התשובות שלכם נדלג על שאלות שלא רלוונטיות.</p>
 
         <!-- מד התקדמות: מתעדכן ב-JavaScript בכל מעבר שאלה -->
-        <p id="step-counter">שאלה 1</p>
-        <progress id="quiz-progress" value="1" max="9"></progress>
+        <p id="step-counter" aria-live="polite">שאלה 1 מתוך 5</p>
+        <progress id="quiz-progress" value="1" max="5" aria-label="התקדמות בשאלון"></progress>
 
-        <form id="quiz-form" class="card">
+        <form id="quiz-form" class="card" novalidate>
 
             <!-- שאלה 1: פרטים בסיסיים -->
             <section id="step-1" class="step">
                 <h2>ספרו לנו על הפרח</h2>
 
                 <label for="flower-name">שם הפרח:</label>
-                <input type="text" id="flower-name" name="flowerName">
-                <p id="name-error" class="error"></p>
+                <input type="text" id="flower-name" required maxlength="80" aria-describedby="name-error" name="flowerName">
+                <p id="name-error" class="error" aria-live="polite"></p>
 
                 <label for="enlist-date">תאריך גיוס (אפשר משוער, חודש ושנה):</label>
-                <input type="month" id="enlist-date" name="enlistDate">
-                <p id="date-error" class="error"></p>
+                <input type="month" id="enlist-date" required aria-describedby="date-error" name="enlistDate">
+                <p id="date-error" class="error" aria-live="polite"></p>
 
                 <label for="course-number">מספר קורס (לא חובה):</label>
-                <input type="number" id="course-number" name="courseNumber">
-                <p id="course-error" class="error"></p>
+                <input type="number" id="course-number" min="1" step="1" aria-describedby="course-error" name="courseNumber">
+                <p id="course-error" class="error" aria-live="polite"></p>
 
                 <button type="button" class="btn next-btn">עבור לשאלה הבאה</button>
             </section>
@@ -63,9 +63,10 @@
                     <label for="home-herods-flight">הרודס טיסה</label><br>
                     <input type="radio" id="home-herods-study" name="home" value="הרודס השכלה">
                     <label for="home-herods-study">הרודס השכלה</label><br>
-                    <input type="radio" id="home-unknown" name="home" value="לא יודע">
+                    <input type="radio" id="home-unknown" checked name="home" value="לא יודע">
                     <label for="home-unknown">לא יודע</label>
-                    <p id="home-error" class="error"></p>
+                    <input type="checkbox" id="show-all-milestones">
+                    <label for="show-all-milestones">יש לי מידע גם על אירועים בשלבים מאוחרים יותר</label>
                 </fieldset>
 
                 <button type="button" class="btn btn-light back-btn">חזור</button>
@@ -92,30 +93,29 @@
                 <button type="button" class="btn next-btn">עבור לשאלה הבאה</button>
             </section>
 
-            <!-- שאלה 4: אירועים מהשלב השני - בסיסי
-                 (תוצג רק אם לפי הפז"ם והתשובות הפרח כבר יכול להיות בבסיסי) -->
+            <!-- שאלה 4: אירועים מבסיסי -->
             <section id="step-4" class="step hidden">
                 <fieldset>
                     <legend>ומה מהדברים האלה הפרח כבר עבר?</legend>
-                    <input type="checkbox" id="event-navigation" name="events" value="ניווטים">
+                    <input type="checkbox" id="event-navigation" data-stage="1" name="events" value="ניווטים">
                     <label for="event-navigation">ניווטים</label><br>
-                    <input type="checkbox" id="event-parachute" name="events" value="קורס צניחה">
+                    <input type="checkbox" id="event-parachute" data-stage="1" name="events" value="קורס צניחה">
                     <label for="event-parachute">קורס צניחה</label><br>
-                    <input type="checkbox" id="event-escape" name="events" value="מילוט">
+                    <input type="checkbox" id="event-escape" data-stage="1" name="events" value="מילוט">
                     <label for="event-escape">מילוט / מילוטון</label><br>
-                    <input type="checkbox" id="event-officer" name="events" value="הכשרת קצונה">
+                    <input type="checkbox" id="event-officer" data-stage="1" name="events" value="הכשרת קצונה">
                     <label for="event-officer">הכשרת קצונה</label><br>
-                    <input type="checkbox" id="event-masada" name="events" value="מצדה">
+                    <input type="checkbox" id="event-masada" data-stage="1" name="events" value="מצדה">
                     <label for="event-masada">מצדה (סיום שלב בסיסי)</label><br>
-                    <input type="checkbox" id="event-track-check" name="events" value="הצ'ק למגמות">
-                    <label for="event-track-check">הצ'ק למגמות (צ'ק קרב / נווטים / מסוקים)</label>
+                    <input type="checkbox" id="event-track-check" data-stage="1" name="events" value="הצ'ק למגמות">
+                    <label for="event-track-check">הצ'ק למגמות (צ'ק קרב או מטיסים, צ'ק נווטים, צ'ק מסוקים)</label>
                 </fieldset>
 
                 <button type="button" class="btn btn-light back-btn">חזור</button>
                 <button type="button" class="btn next-btn">עבור לשאלה הבאה</button>
             </section>
 
-            <!-- שאלה 5: מגמה (תוצג רק אם סומן שהפרח עבר את הצ'ק למגמות) -->
+            <!-- שאלה 5: מגמה, לפי התשובות הקודמות -->
             <section id="step-5" class="step hidden">
                 <fieldset>
                     <legend>לאיזו מגמה הפרח שובץ?</legend>
@@ -127,9 +127,8 @@
                     <label for="track-helicopter">מסוקים</label><br>
                     <input type="radio" id="track-transport" name="track" value="מכוננים">
                     <label for="track-transport">מכוננים</label><br>
-                    <input type="radio" id="track-unknown" name="track" value="לא ידוע">
+                    <input type="radio" id="track-unknown" checked name="track" value="לא ידועה">
                     <label for="track-unknown">לא ידוע</label>
-                    <p id="track-error" class="error"></p>
                 </fieldset>
 
                 <button type="button" class="btn btn-light back-btn">חזור</button>
@@ -140,11 +139,11 @@
             <section id="step-6" class="step hidden">
                 <fieldset>
                     <legend>האם הפרח כבר...</legend>
-                    <input type="checkbox" id="event-flying" name="events" value="טס בעפרוני או בעופר">
+                    <input type="checkbox" id="event-flying" data-stage="2" name="events" value="טס בעפרוני או בעופר">
                     <label for="event-flying">טס בעפרוני (מטוס) או בעופר (מסוק)</label><br>
-                    <input type="checkbox" id="event-solo" name="events" value="סולו ראשון">
+                    <input type="checkbox" id="event-solo" data-stage="2" name="events" value="סולו ראשון">
                     <label for="event-solo">טס סולו ראשון</label><br>
-                    <input type="checkbox" id="event-mutual" name="events" value="הדדי">
+                    <input type="checkbox" id="event-mutual" data-stage="2" name="events" value="הדדי">
                     <label for="event-mutual">טס הדדי</label>
                 </fieldset>
 
@@ -156,13 +155,13 @@
             <section id="step-7" class="step hidden">
                 <fieldset>
                     <legend>האם הפרח כבר...</legend>
-                    <input type="checkbox" id="event-university" name="events" value="התחיל תואר">
+                    <input type="checkbox" id="event-university" data-stage="3" name="events" value="התחיל תואר">
                     <label for="event-university">התחיל ללמוד לתואר באוניברסיטת בן גוריון</label><br>
-                    <input type="checkbox" id="event-intro-flight" name="events" value="טיסת מבואות">
+                    <input type="checkbox" id="event-intro-flight" data-stage="3" name="events" value="טיסת מבואות">
                     <label for="event-intro-flight">עשה את טיסת המבואות</label><br>
-                    <input type="checkbox" id="event-pow" name="events" value="סדנת שבי">
+                    <input type="checkbox" id="event-pow" data-stage="4" name="events" value="סדנת שבי">
                     <label for="event-pow">עבר את סדנת השבי ("איציק")</label><br>
-                    <input type="checkbox" id="event-centrifuge" name="events" value="צנטריפוגה">
+                    <input type="checkbox" id="event-centrifuge" data-stage="4" name="events" value="צנטריפוגה">
                     <label for="event-centrifuge">עשה צנטריפוגה בחו"ל</label>
                 </fieldset>
 
@@ -174,9 +173,9 @@
             <section id="step-8" class="step hidden">
                 <fieldset>
                     <legend>האם הפרח כבר...</legend>
-                    <input type="checkbox" id="event-advanced-flight" name="events" value="טס בלביא או בינשוף">
+                    <input type="checkbox" id="event-advanced-flight" data-stage="5" name="events" value="טס בלביא או בינשוף">
                     <label for="event-advanced-flight">טס בלביא (מטוס) או בינשוף (מסוק)</label><br>
-                    <input type="checkbox" id="event-wings" name="events" value="מסדר כנפיים">
+                    <input type="checkbox" id="event-wings" data-stage="5" name="events" value="מסדר כנפיים">
                     <label for="event-wings">עבר מסדר כנפיים (סיים את הקורס)</label>
                 </fieldset>
 
@@ -196,11 +195,8 @@
 
         </form>
 
-        <!-- הודעת טעינה - מוצגת בזמן "חישוב" המיקום -->
-        <p id="loading" class="loading hidden">מחשבים את מיקום הפרח...</p>
-
         <!-- חלון הבהרה: מוצג כשיש סתירה בין תאריך הגיוס לאירועים שסומנו -->
-        <section id="mismatch" class="card hidden">
+        <section id="mismatch" class="card hidden" tabindex="-1">
             <h2>רגע, משהו לא מסתדר</h2>
             <p id="mismatch-text">זיהינו אי-התאמה בין תאריך הגיוס לאירועים שסומנו.</p>
             <button type="button" id="fix-btn" class="btn btn-light">תקנו את התשובות</button>
@@ -208,7 +204,7 @@
         </section>
 
         <!-- תוצאת האבחון: מוצגת באופן דינמי אחרי השליחה -->
-        <section id="result" class="card hidden">
+        <section id="result" class="card hidden" tabindex="-1">
             <h2>הפרח שלכם נמצא בשלב: <span id="result-stage"></span></h2>
             <p id="result-text"></p>
             <a href="map.html" class="btn btn-light">למפת המסלול המלאה</a>
