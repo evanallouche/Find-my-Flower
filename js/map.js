@@ -8,8 +8,9 @@ const monthsPerStage = 6;
 
 // קריאת מספר השלב מהכתובת. -1 = לא הגענו מהשאלון
 let flowerStage = -1;
-const stageFromUrl = new URLSearchParams(window.location.search).get("stage");
-if (stageFromUrl !== null && stageFromUrl >= 0 && stageFromUrl <= 6) {
+const mapParams = new URLSearchParams(window.location.search);
+const stageFromUrl = mapParams.get("stage");
+if (/^[0-6]$/.test(stageFromUrl)) {
     flowerStage = Number(stageFromUrl);
 }
 
@@ -49,12 +50,24 @@ function jumpToStage(stage) {
     updateMap();
 }
 
-// אם הגענו מהשאלון: כותבים סיכום קצר ומזיזים את הסליידר לשלב של הפרח
-if (flowerStage === 6) {
-    document.getElementById("map-summary").innerHTML = "הפרח שלכם סיים את הקורס! כל השלבים הושלמו.";
-} else if (flowerStage >= 0) {
-    document.getElementById("map-summary").innerHTML = "הפרח שלכם נמצא בשלב: " + stageNames[flowerStage];
-    slider.value = flowerStage * monthsPerStage + 1;
+// סיכום האבחון נשאר קבוע בזמן שעוברים בין שלבי הקורס בסליידר.
+if (flowerStage >= 0) {
+    const months = mapParams.get("months");
+    const track = mapParams.get("track");
+    let summary = "שלב משוער: " + stageNames[flowerStage];
+    if (flowerStage === stageNames.length) {
+        summary = "הפרח שלכם סיים את הקורס! כל השלבים הושלמו.";
+        slider.value = slider.max;
+    } else {
+        slider.value = flowerStage * monthsPerStage + 1;
+    }
+    if (/^(0|[1-9][0-9]?)$/.test(months) && Number(months) <= Number(slider.max)) {
+        summary += " · " + months + " חודשים מהגיוס";
+    }
+    if (track) {
+        summary += " · מגמה: " + track;
+    }
+    document.getElementById("map-summary").textContent = summary;
 }
 
 slider.addEventListener("input", updateMap);
