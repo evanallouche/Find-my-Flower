@@ -13,7 +13,7 @@ const numberOfStages = 6;
 
 // אם הגענו מהמפה או מהשאלון, הכתובת כוללת את השלב (למשל stage.html?stage=2)
 const stageFromUrl = new URLSearchParams(window.location.search).get("stage");
-if (stageFromUrl !== null && stageFromUrl >= 0 && stageFromUrl <= 5) {
+if (/^[0-5]$/.test(stageFromUrl)) {
     stageSelect.value = stageFromUrl;
 }
 

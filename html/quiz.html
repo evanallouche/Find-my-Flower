@@ -9,10 +9,9 @@
     <script src="../js/main.js" defer></script>
     <script src="../js/quiz.js" defer></script>
 </head>
-<body>
+<body class="photo-background quiz-page">
 
     <header>
-        <a href="index.html" class="logo">איפה הפרח? ✈</a>
         <button type="button" id="menu-btn" class="menu-btn" aria-label="תפריט ניווט" aria-controls="main-nav" aria-expanded="false">☰</button>
         <div class="menu-backdrop" aria-hidden="true"></div>
         <nav id="main-nav" aria-label="ניווט ראשי">
@@ -22,6 +21,7 @@
             <a href="about.html">אודות</a>
             <a href="index.html#login">התחברות</a>
         </nav>
+        <a href="index.html" class="logo">איפה הפרח? ✈</a>
     </header>
 
     <main>
@@ -40,12 +40,16 @@
                 <h2 id="step-1-title">ספרו לנו על הפרח</h2>
 
                 <label for="enlist-date">תאריך גיוס (חודש ושנה, אפשר להזין תאריך משוער):</label>
-                <input type="month" id="enlist-date" required aria-describedby="date-error" name="enlistDate">
+                <select id="enlist-date" required aria-describedby="date-error" name="enlistDate">
+                    <option value="">בחרו חודש ושנה</option>
+                    <option value="unknown">לא יודע/ת</option>
+                </select>
                 <p id="date-error" class="error" aria-live="polite"></p>
 
-                <label for="course-number">מספר קורס (לא חובה):</label>
-                <input type="number" id="course-number" min="1" step="1" aria-describedby="course-error" name="courseNumber">
-                <p id="course-error" class="error" aria-live="polite"></p>
+                <label for="course-number">מספר קורס:</label>
+                <select id="course-number" aria-describedby="course-error" name="courseNumber">
+                    <option value="">לא יודע/ת</option>
+                </select>
 
                 <button type="button" class="btn next-btn">עבור לשאלה הבאה</button>
             </section>
@@ -74,11 +78,12 @@
                         <input type="radio" id="home-unknown" checked name="home" value="לא יודע">
                         <label for="home-unknown">לא יודע</label>
                     </div>
-                    <div class="quiz-option">
-                        <input type="checkbox" id="show-all-milestones">
-                        <label for="show-all-milestones">יש לי מידע גם על אירועים בשלבים מאוחרים יותר</label>
-                    </div>
                 </fieldset>
+                <div class="quiz-option">
+                    <input type="checkbox" id="show-all-milestones" aria-describedby="all-milestones-help">
+                    <label for="show-all-milestones">הציגו לי שאלות גם על שלבים מתקדמים</label>
+                </div>
+                <p id="all-milestones-help">סמנו אם אתם מכירים אירועים שהפרח כבר עבר בשלבים מתקדמים. לפי התשובות שניתנו עד כאן, חלק מהשאלות עשויות להידלג.</p>
 
                 <button type="button" class="btn btn-light back-btn">חזור</button>
                 <button type="button" class="btn next-btn">עבור לשאלה הבאה</button>
@@ -250,7 +255,7 @@
                 <!-- הסיכום ייכתב כאן באמצעות JavaScript -->
                 <dl class="quiz-summary">
                     <dt>חודש הגיוס</dt>
-                    <dd><time id="summary-enlist-date" dir="ltr"></time></dd>
+                    <dd><span id="summary-enlist-date"></span></dd>
                     <dt>מספר קורס</dt>
                     <dd id="summary-course"></dd>
                     <dt>מגמה</dt>
@@ -275,10 +280,11 @@
 
         <!-- תוצאת האבחון: מוצגת באופן דינמי אחרי השליחה -->
         <section id="result" class="card hidden" tabindex="-1" aria-labelledby="result-title">
-            <h2 id="result-title">הפרח שלכם נמצא בשלב: <span id="result-stage"></span></h2>
+            <h2 id="result-title">תוצאת האבחון: <span id="result-stage"></span></h2>
             <p id="result-text"></p>
             <a href="map.html" id="result-map-link" class="btn btn-light">למפת המסלול המלאה</a>
             <a href="stage.html" id="result-link" class="btn">למידע על השלב ולטיפים</a>
+            <a href="quiz.html" class="btn btn-light">התחילו את השאלון מחדש</a>
         </section>
 
     </main>

@@ -63,7 +63,8 @@ function checkRegister(event) {
     event.preventDefault();
 
     const username = document.getElementById("register-username").value.trim();
-    const password = document.getElementById("register-password").value.trim();
+    const passwordField = document.getElementById("register-password");
+    const password = passwordField.value.trim();
     const confirm = document.getElementById("register-confirm").value.trim();
     let isValid = true;
 
@@ -77,6 +78,9 @@ function checkRegister(event) {
     }
     if (password === "") {
         showError("register-password-error", "הזינו סיסמה.");
+        isValid = false;
+    } else if (password.length < passwordField.minLength) {
+        showError("register-password-error", "הסיסמה צריכה לכלול לפחות 6 תווים.");
         isValid = false;
     }
     if (password !== confirm) {

@@ -29,6 +29,7 @@ const homeIds = ["home-giladim", "home-hiltons", "home-herods-flight", "home-her
 
 const quizForm = document.getElementById("quiz-form");
 const enlistDate = document.getElementById("enlist-date");
+const unknownDate = "unknown";
 const courseNumber = document.getElementById("course-number");
 const mismatch = document.getElementById("mismatch");
 const result = document.getElementById("result");
@@ -38,9 +39,35 @@ let finalAssessment;   // תוצאת החישוב, נשמרת עד שהמשתמ�
 
 // ---------- חישובי תאריכים ----------
 
+function populateDetails() {
+    const today = new Date();
+    const monthFormat = new Intl.DateTimeFormat("he-IL", { month: "long" });
+    let yearGroup;
+
+    for (let offset = 0; offset <= courseMonths; offset++) {
+        const date = new Date(today.getFullYear(), today.getMonth() - offset, 1);
+        const year = String(date.getFullYear());
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        if (!yearGroup || yearGroup.label !== year) {
+            yearGroup = document.createElement("optgroup");
+            yearGroup.label = year;
+            enlistDate.append(yearGroup);
+        }
+        yearGroup.append(new Option(monthFormat.format(date) + " " + year, year + "-" + month));
+    }
+
+    // טווח מחזורים לדוגמה בחלק ב, ללא תלות בתאריך הגיוס.
+    for (let course = 200; course >= 190; course--) {
+        courseNumber.add(new Option(String(course), String(course)));
+    }
+}
+
 // מחזירה כמה חודשים עברו מתאריך הגיוס עד היום.
 // ערך השדה נראה כך: "2025-03" (שנה-חודש)
 function getElapsedMonths() {
+    if (!enlistDate.value || enlistDate.value === unknownDate) {
+        return null;
+    }
     const year = Number(enlistDate.value.slice(0, 4));
     const month = Number(enlistDate.value.slice(5, 7));
     const today = new Date();
@@ -83,6 +110,8 @@ function validateDetails() {
     let dateError = "";
     if (enlistDate.value === "") {
         dateError = "בחרו חודש ושנת גיוס.";
+    } else if (enlistDate.value !== unknownDate && !/^\d{4}-(0[1-9]|1[0-2])$/.test(enlistDate.value)) {
+        dateError = "בחרו חודש ושנת גיוס תקינים.";
     } else if (getElapsedMonths() < 0) {
         dateError = "תאריך הגיוס אינו יכול להיות בעתיד.";
     } else if (getElapsedMonths() > courseMonths) {
@@ -90,14 +119,7 @@ function validateDetails() {
     }
     setFieldError(enlistDate, "date-error", dateError);
 
-    // מספר קורס לא חובה, אבל אם הוזן הוא חייב להיות מספר שלם וחיובי
-    let courseError = "";
-    if (courseNumber.value !== "" && (courseNumber.value < 1 || courseNumber.value % 1 !== 0)) {
-        courseError = "הזינו מספר קורס שלם וחיובי.";
-    }
-    setFieldError(courseNumber, "course-error", courseError);
-
-    return dateError === "" && courseError === "";
+    return dateError === "";
 }
 
 // ---------- מעבר בין שאלות ----------
@@ -105,14 +127,11 @@ function validateDetails() {
 // בודקת אם צריך להציג שאלה מסוימת, לפי התשובות הקודמות.
 // כך נדלג על שאלות על שלבים שהפרח עוד לא הגיע אליהם.
 function isStepVisible(step) {
-    let latestStage = 0;
-    if (enlistDate.value !== "") {
-        latestStage = getStageByMonths(getElapsedMonths());
-    }
-    if (getHomeStage() > latestStage) {
-        latestStage = getHomeStage();
-    }
-    const showAll = document.getElementById("show-all-milestones").checked;
+    const months = getElapsedMonths();
+    const dateStage = months === null ? -1 : getStageByMonths(months);
+    const latestStage = Math.max(dateStage, getHomeStage());
+    const showAll = (enlistDate.value === unknownDate && latestStage < 0) ||
+        document.getElementById("show-all-milestones").checked;
     const passedTrackCheck = document.getElementById("event-track-check").checked;
 
     if (step === 4) { // שאלת המגמה
@@ -207,9 +226,9 @@ function getCheckedEvents() {
     return checked;
 }
 
-// מחזירה את השלב הכי מאוחר שיש בו אירוע מסומן (0 אם לא סומן כלום)
+// מחזירה את השלב הכי מאוחר שיש בו אירוע מסומן, או ‎-1 אם לא סומן כלום
 function getEventsStage() {
-    let latest = 0;
+    let latest = -1;
     for (let stage = 0; stage < stageEvents.length; stage++) {
         if (isStepVisible(stageEventStep[stage])) {
             for (let i = 0; i < stageEvents[stage].length; i++) {
@@ -233,8 +252,9 @@ function updateSummary() {
         course = "לא ידוע";
     }
     const summaryDate = document.getElementById("summary-enlist-date");
-    summaryDate.setAttribute("datetime", enlistDate.value);
-    summaryDate.textContent = enlistDate.value;
+    summaryDate.textContent = enlistDate.value === unknownDate
+        ? "לא ידוע"
+        : enlistDate.selectedOptions[0].textContent;
     document.getElementById("summary-course").textContent = course;
     document.getElementById("summary-track").textContent = getTrack();
     document.getElementById("summary-events").textContent = events;
@@ -243,7 +263,7 @@ function updateSummary() {
 // מחשבת את השלב של הפרח לפי התאריך, האירועים והמגורים, ובודקת אם יש סתירה
 function assessProgress() {
     const months = getElapsedMonths();
-    const dateStage = getStageByMonths(months);
+    const dateStage = months === null ? -1 : getStageByMonths(months);
     const eventsStage = getEventsStage();
     const homeStage = getHomeStage();
 
@@ -255,10 +275,9 @@ function assessProgress() {
     if (homeStage === 3) {
         homeLastStage = 4; // הרודס השכלה = מבואות וגם מסלולים
     }
-    let conflict = eventsStage > dateStage;
-    if (homeStage >= 0 && (dateStage < homeStage || dateStage > homeLastStage || eventsStage > homeLastStage)) {
-        conflict = true;
-    }
+    const dateConflict = dateStage >= 0 && (eventsStage > dateStage ||
+        (homeStage >= 0 && (dateStage < homeStage || dateStage > homeLastStage)));
+    const conflict = dateConflict || (homeStage >= 0 && eventsStage > homeLastStage);
 
     const finished = isStepVisible(7) && document.getElementById("event-wings").checked;
 
@@ -277,23 +296,33 @@ function showResult() {
     quizForm.classList.add("hidden");
     result.classList.remove("hidden");
 
-    let stageText = stageNames[finalAssessment.stage];
+    let stageText = stageNames[finalAssessment.stage] || "אין מספיק מידע להערכת השלב";
     let mapStage = finalAssessment.stage;
     if (finalAssessment.finished) {
         stageText = "סיום הקורס";
         mapStage = 6; // 6 = כל השלבים הושלמו
     }
     document.getElementById("result-stage").innerHTML = stageText;
-    document.getElementById("result-text").innerHTML =
-        finalAssessment.months + " חודשים מהגיוס · מגמה: " + finalAssessment.track;
+    const elapsedText = finalAssessment.months === null
+        ? "מועד הגיוס לא ידוע"
+        : finalAssessment.months + " חודשים מהגיוס";
+    document.getElementById("result-text").textContent = elapsedText + " · מגמה: " + finalAssessment.track;
 
     // הקישור למפה מעביר את כל הפרטים הדרושים לסיכום האבחון.
-    document.getElementById("result-link").href = "stage.html?stage=" + finalAssessment.stage;
-    const mapParams = new URLSearchParams();
-    mapParams.set("stage", mapStage);
-    mapParams.set("months", finalAssessment.months);
-    mapParams.set("track", finalAssessment.track);
-    document.getElementById("result-map-link").href = "map.html?" + mapParams.toString();
+    const stageLink = document.getElementById("result-link");
+    stageLink.hidden = finalAssessment.stage < 0;
+    document.getElementById("result-map-link").href = "map.html";
+    if (finalAssessment.stage >= 0) {
+        stageLink.href = "stage.html?stage=" + finalAssessment.stage;
+        const mapParams = new URLSearchParams();
+        mapParams.set("stage", mapStage);
+        if (finalAssessment.months !== null) {
+            mapParams.set("months", finalAssessment.months);
+        }
+        mapParams.set("track", finalAssessment.track);
+        document.getElementById("result-map-link").href = "map.html?" + mapParams.toString();
+    }
+    result.focus();
 }
 
 // שליחת הטופס: מחשבים את המיקום, ואם יש סתירה מציגים חלון הבהרה
@@ -346,4 +375,5 @@ quizForm.addEventListener("submit", submitQuiz);
 document.getElementById("fix-btn").addEventListener("click", fixAnswers);
 document.getElementById("continue-btn").addEventListener("click", showResult);
 
+populateDetails();
 showStep(0);

@@ -20,6 +20,8 @@
 }
 
 body {
+    position: relative;
+    z-index: 0;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -28,6 +30,39 @@ body {
     color: var(--text);
     font: 1.125rem/1.55 David, "David Libre", "Times New Roman", serif;
     overflow-wrap: anywhere;
+}
+
+/* Keep the faint photo fixed to the viewport behind the page content. */
+body.photo-background::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+    background-image: var(--page-photo, none);
+    background-position: var(--photo-position, center);
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: .09;
+}
+
+.home-page, .quiz-page {
+    --page-photo: url("../images/t6-in-flight.jpg");
+    --mobile-photo-position: 60% center;
+}
+
+.map-page {
+    --page-photo: url("../images/training-jet.jpg");
+}
+
+.stage-page {
+    --page-photo: url("../images/training-jet.jpg");
+    --mobile-photo-position: 54% center;
+}
+
+.about-page {
+    --page-photo: url("../images/t6-on-runway.jpg");
+    --mobile-photo-position: 43% center;
 }
 
 main {
@@ -247,7 +282,7 @@ form .invalid {
     display: none;
 }
 
-/* Home and shared image placeholders */
+/* Home and shared imagery */
 .hero, .forms-area, .features {
     display: grid;
     gap: 1rem;
@@ -274,6 +309,13 @@ form .invalid {
 .features {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     text-align: center;
+}
+
+.feature-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .65rem;
 }
 
 .image-placeholder {
@@ -313,6 +355,12 @@ form .invalid {
     color: var(--navy);
     font-size: 1.2rem;
     font-weight: bold;
+}
+
+.step select {
+    display: block;
+    width: 100%;
+    cursor: pointer;
 }
 
 .quiz-option {
@@ -520,6 +568,10 @@ form .invalid {
 
 /* Mobile navigation drawer and compact page layouts */
 @media (max-width: 42rem) {
+    body.photo-background::before {
+        background-position: var(--mobile-photo-position, center);
+    }
+
     #main-nav {
         display: none;
         position: fixed;

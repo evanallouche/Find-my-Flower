@@ -9,10 +9,9 @@
     <script src="../js/main.js" defer></script>
     <script src="../js/map.js" defer></script>
 </head>
-<body>
+<body class="photo-background map-page">
 
     <header>
-        <a href="index.html" class="logo">איפה הפרח? ✈</a>
         <button type="button" id="menu-btn" class="menu-btn" aria-label="תפריט ניווט" aria-controls="main-nav" aria-expanded="false">☰</button>
         <div class="menu-backdrop" aria-hidden="true"></div>
         <nav id="main-nav" aria-label="ניווט ראשי">
@@ -22,6 +21,7 @@
             <a href="about.html">אודות</a>
             <a href="index.html#login">התחברות</a>
         </nav>
+        <a href="index.html" class="logo">איפה הפרח? ✈</a>
     </header>
 
     <main>
@@ -31,7 +31,7 @@
             <h1 id="page-title">מפת המסלול של פרח טיס</h1>
             <p>הקורס נמשך כשלוש שנים, עם שישה שלבים בני כחצי שנה. <strong>מבואות ומסלולים</strong> מרכיבים יחד את שנת ההשכלה.</p>
             <p id="map-summary">זו מפת הקורס הכללית. ענו על השאלון כדי לראות את ההתקדמות שלכם.</p>
-            <a href="quiz.html">לשאלון האבחון</a>
+            <a href="quiz.html" id="map-quiz-link" class="btn btn-light">לשאלון האבחון</a>
         </section>
 
         <!-- הסליידר: גוררים את הידית לאורך 36 חודשי הקורס,
