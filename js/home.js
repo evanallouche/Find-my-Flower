@@ -67,6 +67,5 @@ function checkRegister(event) {
     }
 }
 
-document.getElementById("start-btn").addEventListener("click", startAssessment);
 document.getElementById("login-form").addEventListener("submit", checkLogin);
 document.getElementById("register-form").addEventListener("submit", checkRegister);

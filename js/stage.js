@@ -54,6 +54,8 @@ function updateStage() {
 
 // מעבר בין הלשוניות: showTips = true מציג את הטיפים, false מציג את המידע
 function showTab(showTips) {
+    infoTab.setAttribute("aria-pressed", !showTips);
+    tipsTab.setAttribute("aria-pressed", showTips);
     if (showTips) {
         infoSection.classList.add("hidden");
         tipsSection.classList.remove("hidden");
@@ -82,15 +84,19 @@ function addTipCard(name, text, stage) {
     const card = document.createElement("article");
     card.className = "card tip stage-" + stage;
 
-    // textContent (ולא innerHTML) כדי שטקסט שהמשתמש כתב לא ירוץ כקוד
+    const figure = document.createElement("figure");
+    const quote = document.createElement("blockquote");
+    // תוכן הטיפ נשאר טקסט רגיל, גם אם הוא מכיל סימני HTML.
     const content = document.createElement("p");
-    content.textContent = '"' + text + '"';
-    const author = document.createElement("p");
+    content.textContent = text;
+    const author = document.createElement("figcaption");
     author.className = "tip-author";
-    author.textContent = "- " + name;
+    author.textContent = name;
 
-    card.appendChild(content);
-    card.appendChild(author);
+    quote.appendChild(content);
+    figure.appendChild(quote);
+    figure.appendChild(author);
+    card.appendChild(figure);
     tipsList.appendChild(card);
 }
 

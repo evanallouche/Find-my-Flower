@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="על פרויקט איפה הפרח? שמסייע למשפחות ולחברים להבין את שלבי קורס הטיס ואת המונחים הנפוצים בו.">
     <title>איפה הפרח? - אודות</title>
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js" defer></script>
@@ -11,19 +12,21 @@
 
     <header>
         <a href="index.html" class="logo">איפה הפרח? ✈</a>
-        <button type="button" id="menu-btn" class="menu-btn">☰</button>
-        <nav id="main-nav">
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="תפריט ניווט" aria-controls="main-nav" aria-expanded="false">☰</button>
+        <div class="menu-backdrop" aria-hidden="true"></div>
+        <nav id="main-nav" aria-label="ניווט ראשי">
+            <button type="button" class="btn btn-light menu-close" aria-label="סגירת תפריט">×</button>
             <a href="index.html">דף הבית</a>
             <a href="map.html">מפת המסלול</a>
-            <a href="about.html">אודות</a>
+            <a href="about.html" aria-current="page">אודות</a>
             <a href="index.html#login">התחברות</a>
         </nav>
     </header>
 
     <main>
 
-        <section class="card">
-            <h1>אודות האתר</h1>
+        <section class="card" aria-labelledby="page-title">
+            <h1 id="page-title">אודות האתר</h1>
             <p>
                 קורס טיס הוא ארוך ומלא במונחים מקצועיים, ומשפחות וחברים של פרחי טיס
                 לא תמיד יודעים איפה הפרח נמצא ומה מחכה לו. האתר עוזר להבין באיזה שלב
@@ -33,24 +36,23 @@
             <div class="image-placeholder">מקום לתמונת אווירה</div>
         </section>
 
-        <section class="card">
-            <h2>איך זה עובד?</h2>
+        <section class="card" aria-labelledby="how-it-works">
+            <h2 id="how-it-works">איך זה עובד?</h2>
             <ol>
-                <li>נרשמים לאתר ומתחברים.</li>
-                <li>עונים על שאלון קצר: תאריך גיוס, מגמה ואירועים שהפרח כבר עבר.</li>
-                <li>מקבלים את השלב שבו הפרח נמצא עכשיו.</li>
+                <li>עונים על <a href="quiz.html">שאלון קצר</a>: תאריך גיוס, מגמה ואירועים שהפרח כבר עבר.</li>
+                <li>מקבלים הערכה של השלב שבו הפרח נמצא עכשיו.</li>
                 <li>קוראים על השלב, לומדים את המושגים ומקבלים טיפים ממשפחות אחרות.</li>
             </ol>
         </section>
 
-        <section class="card">
-            <h2>6 שלבי הקורס</h2>
+        <section class="card" aria-labelledby="course-stages">
+            <h2 id="course-stages">6 שלבי הקורס</h2>
             <p>מכין, בסיסי, ראשוני, מבואות, מסלולים ומתקדם - כל שלב נמשך כחצי שנה.
                את כל המסלול, עם הסבר על כל שלב, אפשר לראות ב<a href="map.html">מפת המסלול</a>.</p>
         </section>
 
-        <section class="card">
-            <h2>הצוות</h2>
+        <section class="card" aria-labelledby="project-team">
+            <h2 id="project-team">הצוות</h2>
             <ul>
                 <li>אוון אלוש</li>
                 <li>שי גלעדי</li>
@@ -61,7 +63,7 @@
     </main>
 
     <footer>
-        <p>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</p>
+        <p><small>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</small></p>
     </footer>
 
 </body>

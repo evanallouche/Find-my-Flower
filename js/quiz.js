@@ -226,11 +226,12 @@ function updateSummary() {
     if (course === "") {
         course = "לא ידוע";
     }
-    document.getElementById("summary").innerHTML =
-        "<p>חודש הגיוס: " + enlistDate.value + "</p>" +
-        "<p>מספר קורס: " + course + "</p>" +
-        "<p>מגמה: " + getTrack() + "</p>" +
-        "<p>אירועים שסומנו: " + events + "</p>";
+    const summaryDate = document.getElementById("summary-enlist-date");
+    summaryDate.setAttribute("datetime", enlistDate.value);
+    summaryDate.textContent = enlistDate.value;
+    document.getElementById("summary-course").textContent = course;
+    document.getElementById("summary-track").textContent = getTrack();
+    document.getElementById("summary-events").textContent = events;
 }
 
 // מחשבת את השלב של הפרח לפי התאריך, האירועים והמגורים, ובודקת אם יש סתירה

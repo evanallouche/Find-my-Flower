@@ -113,7 +113,7 @@ body > header {
     color: var(--navy);
 }
 
-.menu-btn {
+.menu-btn, #main-nav .menu-close, .menu-backdrop {
     display: none;
 }
 
@@ -315,12 +315,28 @@ form .invalid {
     font-weight: bold;
 }
 
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
 #quiz-form input:is([type="radio"], [type="checkbox"]) {
+    flex-shrink: 0;
     width: 1.15rem;
     height: 1.15rem;
     margin-inline: 0 .2rem;
     vertical-align: middle;
     accent-color: var(--blue);
+}
+
+.quiz-summary dt {
+    font-weight: bold;
+}
+
+.quiz-summary dd {
+    margin-inline-start: 0;
+    margin-block-end: .6rem;
 }
 
 #quiz-form input:is([type="radio"], [type="checkbox"]) + label {
@@ -494,19 +510,58 @@ form .invalid {
     color: var(--muted);
 }
 
+.tip figure, .tip blockquote {
+    margin: 0;
+}
+
 #tip-form {
     max-width: 40rem;
 }
 
-/* Mobile layout. The menu is hidden until the ☰ button adds the "open" class (main.js). */
+/* Mobile navigation drawer and compact page layouts */
 @media (max-width: 42rem) {
     #main-nav {
-        flex-basis: 100%;
         display: none;
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 11;
+        width: min(14rem, 70vw);
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: .45rem;
+        padding: 1rem;
+        background: var(--surface);
+        box-shadow: 0 0 1.5rem #102b4540;
+        overflow-y: auto;
     }
 
     #main-nav.open {
         display: flex;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        #main-nav.open {
+            animation: menu-enter 140ms ease-out;
+        }
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    .menu-open .menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: #102b4573;
+    }
+
+    #main-nav .menu-close {
+        display: inline-flex;
+        align-self: flex-end;
+        font-size: 1.4rem;
     }
 
     .menu-btn {
@@ -524,5 +579,11 @@ form .invalid {
 
     .timeline::before {
         display: none;
+    }
+}
+
+@keyframes menu-enter {
+    from {
+        transform: translateX(100%);
     }
 }

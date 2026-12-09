@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="מדריך למשפחות על שלבי קורס הטיס, עם הסברים על אבני הדרך, מילון מושגים וטיפים.">
     <title>איפה הפרח? - מידע על השלב</title>
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js" defer></script>
@@ -12,8 +13,10 @@
 
     <header>
         <a href="index.html" class="logo">איפה הפרח? ✈</a>
-        <button type="button" id="menu-btn" class="menu-btn">☰</button>
-        <nav id="main-nav">
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="תפריט ניווט" aria-controls="main-nav" aria-expanded="false">☰</button>
+        <div class="menu-backdrop" aria-hidden="true"></div>
+        <nav id="main-nav" aria-label="ניווט ראשי">
+            <button type="button" class="btn btn-light menu-close" aria-label="סגירת תפריט">×</button>
             <a href="index.html">דף הבית</a>
             <a href="map.html">מפת המסלול</a>
             <a href="about.html">אודות</a>
@@ -25,7 +28,7 @@
 
         <a href="map.html">← חזרה למפת המסלול</a>
 
-        <h1>מידע על שלבי הקורס</h1>
+        <h1 id="page-title">מידע על שלבי הקורס</h1>
 
         <!-- בחירת שלב: בשינוי הבחירה מוצג המידע והטיפים של השלב שנבחר -->
         <label for="stage-select">בחרו שלב:</label>
@@ -39,13 +42,13 @@
         </select>
 
         <!-- לשוניות: מעבר בין המידע על השלב לבין לוח הטיפים -->
-        <div class="tabs">
-            <button type="button" id="tab-info" class="tab active">על השלב</button>
-            <button type="button" id="tab-tips" class="tab">טיפים מהקהילה</button>
+        <div class="tabs" role="group" aria-label="תצוגת השלב">
+            <button type="button" id="tab-info" aria-controls="info-section" aria-pressed="true" class="tab active">על השלב</button>
+            <button type="button" id="tab-tips" aria-controls="tips-section" aria-pressed="false" class="tab">טיפים מהקהילה</button>
         </div>
 
         <!-- לשונית 1: מידע על השלבים. מוצג רק השלב שנבחר, השאר מוסתרים -->
-        <section id="info-section">
+        <div id="info-section">
 
             <!-- שלב 1: מכין -->
             <article id="info-0" class="card stage-info">
@@ -60,32 +63,36 @@
                     <li>צ'קים: צ'ק 10 וצ'ק 15</li>
                     <li>למ"ק: חדו"א, מעם למדינה ופיזיקה (מכניקה)</li>
                 </ul>
-                <h3>מילון מושגים</h3>
-                <table>
-                    <tr>
-                        <th>מושג</th>
-                        <th>מה זה אומר?</th>
-                    </tr>
-                    <tr>
-                        <td>למ"ק</td>
-                        <td>הלימודים האקדמיים בקורס. במכין לומדים חדו"א (מתמטיקה), מעם למדינה (היסטוריה) ופיזיקה (מכניקה).</td>
-                    </tr>
-                    <tr>
-                        <td>צ'קים</td>
-                        <td>מבחנים שהפרח עובר במהלך השלב, כמו צ'ק 10 וצ'ק 15.</td>
-                    </tr>
-                    <tr>
-                        <td>גף</td>
-                        <td>הקבוצה שאליה הפרח שייך בשלב. יש כמה גפים (א, ב, ג, ד, ה).</td>
-                    </tr>
-                    <tr>
-                        <td>מכ"ית</td>
-                        <td>המפקד/ת של הגף. בשלב הזה יש מכ"ית לכל גף.</td>
-                    </tr>
-                    <tr>
-                        <td>הגלעדים</td>
-                        <td>המגורים של הפרחים בשלב המכין.</td>
-                    </tr>
+                <h3 id="glossary-0">מילון מושגים</h3>
+                <table aria-labelledby="glossary-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">מושג</th>
+                            <th scope="col">מה זה אומר?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><dfn>למ"ק</dfn></th>
+                            <td>הלימודים האקדמיים בקורס. במכין לומדים חדו"א (מתמטיקה), מעם למדינה (היסטוריה) ופיזיקה (מכניקה).</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>צ'קים</dfn></th>
+                            <td>מבחנים שהפרח עובר במהלך השלב, כמו צ'ק 10 וצ'ק 15.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>גף</dfn></th>
+                            <td>הקבוצה שאליה הפרח שייך בשלב. יש כמה גפים (א, ב, ג, ד, ה).</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>מכ"ית</dfn></th>
+                            <td>המפקד/ת של הגף. בשלב הזה יש מכ"ית לכל גף.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>הגלעדים</dfn></th>
+                            <td>המגורים של הפרחים בשלב המכין.</td>
+                        </tr>
+                    </tbody>
                 </table>
             </article>
 
@@ -106,40 +113,44 @@
                     <li>סיום השלב במצדה</li>
                     <li>הצ'ק למגמות: צ'ק קרב או מטיסים, צ'ק נווטים וצ'ק מסוקים</li>
                 </ul>
-                <h3>מילון מושגים</h3>
-                <table>
-                    <tr>
-                        <th>מושג</th>
-                        <th>מה זה אומר?</th>
-                    </tr>
-                    <tr>
-                        <td>הצ'ק</td>
-                        <td>המיון למגמות נערך לקראת סוף בסיסי ונחשב חלק ממנו. במכין, צ'ק 10 וצ'ק 15 הם אבני דרך נפרדות.</td>
-                    </tr>
-                    <tr>
-                        <td>צוות</td>
-                        <td>הקבוצה של הפרח בשלב הזה. יש צוותים 1 עד 6.</td>
-                    </tr>
-                    <tr>
-                        <td>מפק"ץ</td>
-                        <td>מפקד הצוות.</td>
-                    </tr>
-                    <tr>
-                        <td>אווירו</td>
-                        <td>קיצור של אווירודינמיקה.</td>
-                    </tr>
-                    <tr>
-                        <td>מבנ"מ</td>
-                        <td>קיצור של מבנה מטוס (נקרא גם פלטפורמה).</td>
-                    </tr>
-                    <tr>
-                        <td>מצדה</td>
-                        <td>המקום שבו מסיימים את שלב הבסיסי.</td>
-                    </tr>
-                    <tr>
-                        <td>הילטונים</td>
-                        <td>המגורים של הפרחים בשלב הבסיסי.</td>
-                    </tr>
+                <h3 id="glossary-1">מילון מושגים</h3>
+                <table aria-labelledby="glossary-1">
+                    <thead>
+                        <tr>
+                            <th scope="col">מושג</th>
+                            <th scope="col">מה זה אומר?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><dfn>הצ'ק</dfn></th>
+                            <td>המיון למגמות נערך לקראת סוף בסיסי והוא <em>חלק משלב הבסיסי</em>. במכין, צ'ק 10 וצ'ק 15 הם אבני דרך נפרדות.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>צוות</dfn></th>
+                            <td>הקבוצה של הפרח בשלב הזה. יש צוותים 1 עד 6.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>מפק"ץ</dfn></th>
+                            <td>מפקד הצוות.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>אווירו</dfn></th>
+                            <td>קיצור של אווירודינמיקה.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>מבנ"מ</dfn></th>
+                            <td>קיצור של מבנה מטוס (נקרא גם פלטפורמה).</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>מצדה</dfn></th>
+                            <td>המקום שבו מסיימים את שלב הבסיסי.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>הילטונים</dfn></th>
+                            <td>המגורים של הפרחים בשלב הבסיסי.</td>
+                        </tr>
+                    </tbody>
                 </table>
             </article>
 
@@ -157,32 +168,36 @@
                     <li>סדרות טיסה עם מדריכי טיסה וליווי של מילואימניק אישי</li>
                     <li>תדריך בוקר בכל יום טיסות</li>
                 </ul>
-                <h3>מילון מושגים</h3>
-                <table>
-                    <tr>
-                        <th>מושג</th>
-                        <th>מה זה אומר?</th>
-                    </tr>
-                    <tr>
-                        <td>עפרוני</td>
-                        <td>המטוס שעליו טסים בראשוני במגמות קרב ונווטים.</td>
-                    </tr>
-                    <tr>
-                        <td>עופר</td>
-                        <td>המסוק שעליו טסים בראשוני במגמת מסוקים.</td>
-                    </tr>
-                    <tr>
-                        <td>סולו</td>
-                        <td>טיסה שהפרח טס לבד, בלי מדריך. הסולו הראשון הוא רגע מרגש במיוחד.</td>
-                    </tr>
-                    <tr>
-                        <td>סרבל</td>
-                        <td>בגד הטיסה. לובשים אותו ברוב השלב.</td>
-                    </tr>
-                    <tr>
-                        <td>הרודס טיסה</td>
-                        <td>המגורים של הפרחים בשלב הראשוני.</td>
-                    </tr>
+                <h3 id="glossary-2">מילון מושגים</h3>
+                <table aria-labelledby="glossary-2">
+                    <thead>
+                        <tr>
+                            <th scope="col">מושג</th>
+                            <th scope="col">מה זה אומר?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><dfn>עפרוני</dfn></th>
+                            <td>המטוס שעליו טסים בראשוני במגמות קרב ונווטים.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>עופר</dfn></th>
+                            <td>המסוק שעליו טסים בראשוני במגמת מסוקים.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>סולו</dfn></th>
+                            <td>טיסה שהפרח טס לבד, בלי מדריך. הסולו הראשון הוא רגע מרגש במיוחד.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>סרבל</dfn></th>
+                            <td>בגד הטיסה. לובשים אותו ברוב השלב.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>הרודס טיסה</dfn></th>
+                            <td>המגורים של הפרחים בשלב הראשוני.</td>
+                        </tr>
+                    </tbody>
                 </table>
             </article>
 
@@ -199,32 +214,36 @@
                     <li>חונכויות לשלבים הצעירים</li>
                     <li>טיסת מבואות בסוף השלב</li>
                 </ul>
-                <h3>מילון מושגים</h3>
-                <table>
-                    <tr>
-                        <th>מושג</th>
-                        <th>מה זה אומר?</th>
-                    </tr>
-                    <tr>
-                        <td>השכלה</td>
-                        <td>השם המקובל לשנה של מבואות ומסלולים, שבה לומדים לתואר.</td>
-                    </tr>
-                    <tr>
-                        <td>מדמ"ח / ניהולמ"ע / פוליטיקה</td>
-                        <td>מקצועות הלימוד לתואר: מדעי המחשב, ניהול מערכות מידע ופוליטיקה.</td>
-                    </tr>
-                    <tr>
-                        <td>חונכויות</td>
-                        <td>הפרחים בהשכלה מלווים וחונכים את הפרחים בשלבים הצעירים יותר.</td>
-                    </tr>
-                    <tr>
-                        <td>טיסת מבואות</td>
-                        <td>טיסה שעושים בסוף שלב המבואות.</td>
-                    </tr>
-                    <tr>
-                        <td>הרודס השכלה</td>
-                        <td>המגורים של הפרחים בתקופת ההשכלה.</td>
-                    </tr>
+                <h3 id="glossary-3">מילון מושגים</h3>
+                <table aria-labelledby="glossary-3">
+                    <thead>
+                        <tr>
+                            <th scope="col">מושג</th>
+                            <th scope="col">מה זה אומר?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><dfn>השכלה</dfn></th>
+                            <td>השם המקובל לשנה של מבואות ומסלולים, שבה לומדים לתואר.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>מדמ"ח / ניהולמ"ע / פוליטיקה</dfn></th>
+                            <td>מקצועות הלימוד לתואר: מדעי המחשב, ניהול מערכות מידע ופוליטיקה.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>חונכויות</dfn></th>
+                            <td>הפרחים בהשכלה מלווים וחונכים את הפרחים בשלבים הצעירים יותר.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>טיסת מבואות</dfn></th>
+                            <td>טיסה שעושים בסוף שלב המבואות.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>הרודס השכלה</dfn></th>
+                            <td>המגורים של הפרחים בתקופת ההשכלה.</td>
+                        </tr>
+                    </tbody>
                 </table>
             </article>
 
@@ -241,32 +260,36 @@
                     <li>סדנת השבי ("איציק")</li>
                     <li>אימון צנטריפוגה בחו"ל</li>
                 </ul>
-                <h3>מילון מושגים</h3>
-                <table>
-                    <tr>
-                        <th>מושג</th>
-                        <th>מה זה אומר?</th>
-                    </tr>
-                    <tr>
-                        <td>פיזיקה 2</td>
-                        <td>קורס בחשמל ומגנטיות.</td>
-                    </tr>
-                    <tr>
-                        <td>"איציק"</td>
-                        <td>הכינוי של סדנת השבי שבסוף ההשכלה.</td>
-                    </tr>
-                    <tr>
-                        <td>צנטריפוגה</td>
-                        <td>אימון שעושים בחו"ל בסוף ההשכלה.</td>
-                    </tr>
-                    <tr>
-                        <td>ת"ש</td>
-                        <td>תנאי שירות.</td>
-                    </tr>
-                    <tr>
-                        <td>מדי א'</td>
-                        <td>המדים שלובשים הרבה בתקופת ההשכלה.</td>
-                    </tr>
+                <h3 id="glossary-4">מילון מושגים</h3>
+                <table aria-labelledby="glossary-4">
+                    <thead>
+                        <tr>
+                            <th scope="col">מושג</th>
+                            <th scope="col">מה זה אומר?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><dfn>פיזיקה 2</dfn></th>
+                            <td>קורס בחשמל ומגנטיות.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>"איציק"</dfn></th>
+                            <td>הכינוי של סדנת השבי שבסוף ההשכלה.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>צנטריפוגה</dfn></th>
+                            <td>אימון שעושים בחו"ל בסוף ההשכלה.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>ת"ש</dfn></th>
+                            <td>תנאי שירות.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>מדי א'</dfn></th>
+                            <td>המדים שלובשים הרבה בתקופת ההשכלה.</td>
+                        </tr>
+                    </tbody>
                 </table>
             </article>
 
@@ -281,65 +304,81 @@
                     <li>טיסות בלביא (קרב ונווטים) או בינשוף (מסוקים)</li>
                     <li>מסדר כנפיים</li>
                 </ul>
-                <h3>מילון מושגים</h3>
-                <table>
-                    <tr>
-                        <th>מושג</th>
-                        <th>מה זה אומר?</th>
-                    </tr>
-                    <tr>
-                        <td>לביא</td>
-                        <td>המטוס שעליו טסים במתקדם במגמות קרב ונווטים.</td>
-                    </tr>
-                    <tr>
-                        <td>ינשוף</td>
-                        <td>המסוק שעליו טסים במתקדם.</td>
-                    </tr>
-                    <tr>
-                        <td>מסדר כנפיים</td>
-                        <td>הטקס שבו מסיימים את הקורס ומקבלים את כנפי הטיס.</td>
-                    </tr>
-                    <tr>
-                        <td>בוגרים</td>
-                        <td>מי שסיימו את קורס הטיס.</td>
-                    </tr>
+                <h3 id="glossary-5">מילון מושגים</h3>
+                <table aria-labelledby="glossary-5">
+                    <thead>
+                        <tr>
+                            <th scope="col">מושג</th>
+                            <th scope="col">מה זה אומר?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><dfn>לביא</dfn></th>
+                            <td>המטוס שעליו טסים במתקדם במגמות קרב ונווטים.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>ינשוף</dfn></th>
+                            <td>המסוק שעליו טסים במתקדם.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>מסדר כנפיים</dfn></th>
+                            <td>הטקס שבו מסיימים את הקורס ומקבלים את כנפי הטיס.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><dfn>בוגרים</dfn></th>
+                            <td>מי שסיימו את קורס הטיס.</td>
+                        </tr>
+                    </tbody>
                 </table>
             </article>
 
-        </section>
+        </div>
 
         <!-- לשונית 2: לוח הטיפים וטופס הוספת טיפ.
              כל טיפ מסומן במחלקה של השלב שלו (stage-0 עד stage-5),
              ומוצגים רק הטיפים של השלב שנבחר -->
-        <section id="tips-section" class="hidden">
+        <section id="tips-section" class="hidden" aria-labelledby="tips-title">
 
-            <h2>טיפים מהקהילה</h2>
-            <p>כרטיסי הדוגמה ממחישים איך נראה טיפ. טיפים שתוסיפו יישמרו בדפדפן הזה.</p>
+            <h2 id="tips-title">טיפים מהקהילה</h2>
+            <p>הכרטיסים הקיימים הם טיפים לדוגמה. טיפים שתוסיפו יופיעו עד שתעזבו את העמוד או תרעננו אותו.</p>
             <!-- רשימת הטיפים - טיפים חדשים יתווספו לכאן -->
             <div id="tips-list">
                 <article class="card tip stage-0">
-                    <p>"בשבועיים הראשונים כמעט אין טלפון. אל תיבהלו אם הוא לא עונה, זה נורמלי."</p>
-                    <p class="tip-author">טיפ לדוגמה</p>
+                    <figure>
+                        <blockquote><p>בשבועיים הראשונים כמעט אין טלפון. אל תיבהלו אם הוא לא עונה, זה נורמלי.</p></blockquote>
+                        <figcaption class="tip-author">טיפ לדוגמה</figcaption>
+                    </figure>
                 </article>
                 <article class="card tip stage-0">
-                    <p>"הצ'קים מלחיצים. אל תשאלו כל יום איך הלך, תנו לו לספר כשהוא רוצה."</p>
-                    <p class="tip-author">טיפ לדוגמה</p>
+                    <figure>
+                        <blockquote><p>הצ'קים מלחיצים. אל תשאלו כל יום איך הלך, תנו לו לספר כשהוא רוצה.</p></blockquote>
+                        <figcaption class="tip-author">טיפ לדוגמה</figcaption>
+                    </figure>
                 </article>
                 <article class="card tip stage-1">
-                    <p>"הבסיסי מלא שטח ופחות שינה. שלחו לו חבילה עם אוכל ודברים קטנים לשטח."</p>
-                    <p class="tip-author">טיפ לדוגמה</p>
+                    <figure>
+                        <blockquote><p>הבסיסי מלא שטח ופחות שינה. שלחו לו חבילה עם אוכל ודברים קטנים לשטח.</p></blockquote>
+                        <figcaption class="tip-author">טיפ לדוגמה</figcaption>
+                    </figure>
                 </article>
                 <article class="card tip stage-2">
-                    <p>"לפני הסולו הראשון הוא היה לחוץ. הודעה קצרה של עידוד בבוקר עשתה לו את היום."</p>
-                    <p class="tip-author">טיפ לדוגמה</p>
+                    <figure>
+                        <blockquote><p>לפני הסולו הראשון הוא היה לחוץ. הודעה קצרה של עידוד בבוקר עשתה לו את היום.</p></blockquote>
+                        <figcaption class="tip-author">טיפ לדוגמה</figcaption>
+                    </figure>
                 </article>
                 <article class="card tip stage-3">
-                    <p>"בהשכלה יש יותר זמן פנוי. זו הזדמנות טובה לבקר אותו בבאר שבע."</p>
-                    <p class="tip-author">טיפ לדוגמה</p>
+                    <figure>
+                        <blockquote><p>בהשכלה יש יותר זמן פנוי. זו הזדמנות טובה לבקר אותו בבאר שבע.</p></blockquote>
+                        <figcaption class="tip-author">טיפ לדוגמה</figcaption>
+                    </figure>
                 </article>
                 <article class="card tip stage-5">
-                    <p>"תזמינו מקום מראש למסדר הכנפיים, כל המשפחה המורחבת רוצה להגיע."</p>
-                    <p class="tip-author">טיפ לדוגמה</p>
+                    <figure>
+                        <blockquote><p>תזמינו מקום מראש למסדר הכנפיים, כל המשפחה המורחבת רוצה להגיע.</p></blockquote>
+                        <figcaption class="tip-author">טיפ לדוגמה</figcaption>
+                    </figure>
                 </article>
             </div>
             <!-- הודעה שמוצגת אם לשלב שנבחר עוד אין טיפים -->
@@ -366,7 +405,7 @@
     </main>
 
     <footer>
-        <p>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</p>
+        <p><small>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</small></p>
     </footer>
 
 </body>

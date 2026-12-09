@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="מפת ששת שלבי קורס הטיס, ממכין ועד מתקדם, עם ציר זמן וקישורים למדריכי השלבים.">
     <title>איפה הפרח? - מפת המסלול</title>
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js" defer></script>
@@ -12,10 +13,12 @@
 
     <header>
         <a href="index.html" class="logo">איפה הפרח? ✈</a>
-        <button type="button" id="menu-btn" class="menu-btn">☰</button>
-        <nav id="main-nav">
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="תפריט ניווט" aria-controls="main-nav" aria-expanded="false">☰</button>
+        <div class="menu-backdrop" aria-hidden="true"></div>
+        <nav id="main-nav" aria-label="ניווט ראשי">
+            <button type="button" class="btn btn-light menu-close" aria-label="סגירת תפריט">×</button>
             <a href="index.html">דף הבית</a>
-            <a href="map.html">מפת המסלול</a>
+            <a href="map.html" aria-current="page">מפת המסלול</a>
             <a href="about.html">אודות</a>
             <a href="index.html#login">התחברות</a>
         </nav>
@@ -24,19 +27,19 @@
     <main>
 
         <!-- פתיחה: הסבר כללי על מבנה הקורס -->
-        <section class="intro">
-            <h1>מפת המסלול של פרח טיס</h1>
-            <p>הקורס נמשך כשלוש שנים, עם שישה שלבים בני כחצי שנה. מבואות ומסלולים מרכיבים יחד את שנת ההשכלה.</p>
+        <section class="intro" aria-labelledby="page-title">
+            <h1 id="page-title">מפת המסלול של פרח טיס</h1>
+            <p>הקורס נמשך כשלוש שנים, עם שישה שלבים בני כחצי שנה. <strong>מבואות ומסלולים</strong> מרכיבים יחד את שנת ההשכלה.</p>
             <p id="map-summary">זו מפת הקורס הכללית. ענו על השאלון כדי לראות את ההתקדמות שלכם.</p>
             <a href="quiz.html">לשאלון האבחון</a>
         </section>
 
         <!-- הסליידר: גוררים את הידית לאורך 36 חודשי הקורס,
              והמידע שמתחת מתעדכן לפי הפז"ם שנבחר -->
-        <section class="card route-slider">
-            <h2>עיינו בשלבי הקורס</h2>
+        <section class="card route-slider" aria-labelledby="timeline-title">
+            <h2 id="timeline-title">עיינו בשלבי הקורס</h2>
 
-            <label for="pazam-slider">חודש בתצוגת המסלול: <output id="pazam-output" for="pazam-slider">חודש 1</output></label>
+            <label for="pazam-slider">חודש בתצוגת המסלול:</label> <output id="pazam-output" for="pazam-slider">חודש 1</output>
             <input type="range" id="pazam-slider" name="pazam" min="1" max="36" value="1" step="1" list="stage-marks">
 
             <!-- סימונים על הסליידר: החודש שבו מתחיל כל שלב (כל שלב = 6 חודשים) -->
@@ -135,7 +138,7 @@
     </main>
 
     <footer>
-        <p>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</p>
+        <p><small>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</small></p>
     </footer>
 
 </body>
