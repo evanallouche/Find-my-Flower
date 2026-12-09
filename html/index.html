@@ -9,11 +9,10 @@
     <script src="../js/main.js" defer></script>
     <script src="../js/home.js" defer></script>
 </head>
-<body>
+<body class="photo-background home-page">
 
     <!-- כותרת עליונה ותפריט ניווט - משותפים לכל העמודים -->
     <header>
-        <a href="index.html" class="logo">איפה הפרח? ✈</a>
         <button type="button" id="menu-btn" class="menu-btn" aria-label="תפריט ניווט" aria-controls="main-nav" aria-expanded="false">☰</button>
         <div class="menu-backdrop" aria-hidden="true"></div>
         <nav id="main-nav" aria-label="ניווט ראשי">
@@ -23,6 +22,7 @@
             <a href="about.html">אודות</a>
             <a href="index.html#login">התחברות</a>
         </nav>
+        <a href="index.html" class="logo">איפה הפרח? ✈</a>
     </header>
 
     <main>
@@ -37,8 +37,7 @@
                 <!-- כאן תוצג הודעה אם המשתמש לא מחובר -->
                 <p id="start-message" class="error"></p>
             </div>
-            <!-- מקום לתמונה: מטוס קרב בשקיעה -->
-            <div class="image-placeholder">מקום לתמונת אווירה</div>
+            <img class="feature-photo" src="../images/flight-course-graduation.jpg" width="980" height="658" alt="בוגרי קורס טיס זורקים כובעים באוויר בזמן מטס במסדר הכנפיים">
         </section>
 
         <!-- טופסי התחברות והרשמה -->
@@ -70,7 +69,7 @@
                     <p id="register-username-error" class="error"></p>
 
                     <label for="register-password">סיסמה:</label>
-                    <input type="password" id="register-password" autocomplete="new-password" aria-describedby="register-password-error" name="password">
+                    <input type="password" id="register-password" minlength="6" autocomplete="new-password" aria-describedby="register-password-error" name="password">
                     <p id="register-password-error" class="error"></p>
 
                     <label for="register-confirm">אימות סיסמה:</label>

@@ -68,6 +68,7 @@ if (flowerStage >= 0) {
         summary += " · מגמה: " + track;
     }
     document.getElementById("map-summary").textContent = summary;
+    document.getElementById("map-quiz-link").textContent = "התחילו את השאלון מחדש";
 }
 
 slider.addEventListener("input", updateMap);
