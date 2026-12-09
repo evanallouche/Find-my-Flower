@@ -1,8 +1,30 @@
 // דף הבית: כפתור התחלת האבחון וטופסי ההתחברות וההרשמה.
-// בחלק ב אין שרת, לכן ההתחברות רק בודקת את השדות ומעבירה לשאלון.
+// בחלק ב אין שרת, לכן אחרי שהשדות תקינים שומרים את שם המשתמש ב-sessionStorage
+// (זיכרון של הדפדפן שנמחק כשסוגרים את הלשונית), וכך השאלון יודע שהמשתמש מחובר.
 // בחלק ג השרת יבדוק את המשתמש וישמור את התוצאה שלו.
 
-function startAssessment() {
+// בודקת אם המשתמש כבר התחבר
+function isLoggedIn() {
+    return sessionStorage.getItem("flowerUser") !== null;
+}
+
+// מציגה הודעה שצריך להתחבר ומעבירה את הסמן לשדה שם המשתמש
+function showLoginRequired() {
+    showError("start-message", "כדי להתחיל את האבחון יש להתחבר או להירשם.");
+    document.getElementById("login-username").focus();
+}
+
+// לחיצה על "התחל אבחון מסלול": משתמש מחובר עובר לשאלון, ומי שלא מחובר מקבל הודעה
+function checkStart(event) {
+    if (!isLoggedIn()) {
+        event.preventDefault(); // מונע מהקישור לעבור לשאלון
+        showLoginRequired();
+    }
+}
+
+// התחברות מוצלחת: שומרים את שם המשתמש ועוברים לשאלון
+function startAssessment(username) {
+    sessionStorage.setItem("flowerUser", username);
     window.location.href = "quiz.html";
 }
 
@@ -32,7 +54,7 @@ function checkLogin(event) {
     }
 
     if (isValid) {
-        startAssessment();
+        startAssessment(username);
     }
 }
 
@@ -63,9 +85,15 @@ function checkRegister(event) {
     }
 
     if (isValid) {
-        startAssessment();
+        startAssessment(username);
     }
 }
 
+document.getElementById("start-btn").addEventListener("click", checkStart);
 document.getElementById("login-form").addEventListener("submit", checkLogin);
 document.getElementById("register-form").addEventListener("submit", checkRegister);
+
+// אם השאלון החזיר אותנו לכאן כי המשתמש לא מחובר (index.html?login=required)
+if (new URLSearchParams(window.location.search).get("login") === "required") {
+    showLoginRequired();
+}
