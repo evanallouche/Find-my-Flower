@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="איפה הפרח? אתר למשפחות ולחברים של פרחי טיס, עם שאלון להערכת השלב בקורס, מפת מסלול ומדריך מושגים.">
     <title>איפה הפרח? - דף הבית</title>
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js" defer></script>
@@ -13,9 +14,11 @@
     <!-- כותרת עליונה ותפריט ניווט - משותפים לכל העמודים -->
     <header>
         <a href="index.html" class="logo">איפה הפרח? ✈</a>
-        <button type="button" id="menu-btn" class="menu-btn">☰</button>
-        <nav id="main-nav">
-            <a href="index.html">דף הבית</a>
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="תפריט ניווט" aria-controls="main-nav" aria-expanded="false">☰</button>
+        <div class="menu-backdrop" aria-hidden="true"></div>
+        <nav id="main-nav" aria-label="ניווט ראשי">
+            <button type="button" class="btn btn-light menu-close" aria-label="סגירת תפריט">×</button>
+            <a href="index.html" aria-current="page">דף הבית</a>
             <a href="map.html">מפת המסלול</a>
             <a href="about.html">אודות</a>
             <a href="index.html#login">התחברות</a>
@@ -25,12 +28,12 @@
     <main>
 
         <!-- אזור פתיחה: כותרת, הסבר קצר וכפתור הנעה לפעולה -->
-        <section class="hero">
+        <section class="hero" aria-labelledby="page-title">
             <div class="hero-text">
-                <h1>איפה הפרח שלכם עכשיו?</h1>
+                <h1 id="page-title">איפה הפרח שלכם עכשיו?</h1>
                 <p>מערכת אינטראקטיבית למעקב אחר מסלול קורס הטיס, מידע וטיפים ממשפחות שכבר עברו את הדרך.</p>
                 <!-- השאלון פתוח לכולם. בחלק ג ההתחברות תשמור את התוצאה לפעם הבאה -->
-                <button type="button" id="start-btn" class="btn">התחל אבחון מסלול</button>
+                <a href="quiz.html" id="start-btn" class="btn">התחל אבחון מסלול</a>
                 <p>אפשר למלא את השאלון בלי להתחבר.</p>
             </div>
             <!-- מקום לתמונה: מטוס קרב בשקיעה -->
@@ -38,69 +41,69 @@
         </section>
 
         <!-- טופסי התחברות והרשמה -->
-        <p>גרסת הדגמה: התחברו עם פרטי ניסיון. הסיסמה אינה נשמרת.</p>
-        <section id="login" class="forms-area">
+        <p><strong>גרסת הדגמה:</strong> השתמשו בפרטי ניסיון בלבד. הסיסמה אינה נשמרת.</p>
+        <div id="login" class="forms-area">
 
-            <div class="card">
-                <h2>התחברות</h2>
+            <section class="card" aria-labelledby="login-title">
+                <h2 id="login-title">התחברות</h2>
                 <form id="login-form">
                     <label for="login-username">שם משתמש:</label>
-                    <input type="text" id="login-username" name="username">
+                    <input type="text" id="login-username" autocomplete="username" aria-describedby="login-username-error" name="username">
                     <p id="login-username-error" class="error"></p>
 
                     <label for="login-password">סיסמה:</label>
-                    <input type="password" id="login-password" name="password">
+                    <input type="password" id="login-password" autocomplete="current-password" aria-describedby="login-password-error" name="password">
                     <p id="login-password-error" class="error"></p>
 
                     <button type="submit" class="btn">התחבר</button>
                     <p id="login-message" class="message"></p>
                 </form>
-            </div>
+            </section>
 
-            <div class="card">
-                <h2>משתמש חדש?</h2>
-                <p>צרו חשבון חדש כדי לשמור את המעקב ולקבל גישה לכל השירות.</p>
+            <section class="card" aria-labelledby="register-title">
+                <h2 id="register-title">משתמש חדש?</h2>
+                <p>אפשר להתנסות בטופס ההרשמה עם פרטי ניסיון.</p>
                 <form id="register-form">
                     <label for="register-username">שם משתמש:</label>
-                    <input type="text" id="register-username" name="username">
+                    <input type="text" id="register-username" autocomplete="username" aria-describedby="register-username-error" name="username">
                     <p id="register-username-error" class="error"></p>
 
                     <label for="register-password">סיסמה:</label>
-                    <input type="password" id="register-password" name="password">
+                    <input type="password" id="register-password" autocomplete="new-password" aria-describedby="register-password-error" name="password">
                     <p id="register-password-error" class="error"></p>
 
                     <label for="register-confirm">אימות סיסמה:</label>
-                    <input type="password" id="register-confirm" name="confirm">
+                    <input type="password" id="register-confirm" autocomplete="new-password" aria-describedby="register-confirm-error" name="confirm">
                     <p id="register-confirm-error" class="error"></p>
 
                     <button type="submit" class="btn">הרשמה</button>
                     <p id="register-message" class="message"></p>
                 </form>
-            </div>
+            </section>
 
-        </section>
+        </div>
 
         <!-- שלושה יתרונות של האתר -->
-        <section class="features">
-            <article class="feature">
-                <h3>מפה ויזואלית</h3>
+        <div class="features">
+            <section class="feature">
+                <h2>מפה ויזואלית</h2>
                 <p>כל 3 שנות הקורס על ציר זמן אחד.</p>
-            </article>
-            <article class="feature">
-                <h3>הסבר פשוט</h3>
+            </section>
+            <section class="feature">
+                <h2>הסבר פשוט</h2>
                 <p>תרגום המושגים הצבאיים לשפה ברורה.</p>
-            </article>
-            <article class="feature">
-                <h3>קהילה תומכת</h3>
+            </section>
+            <section class="feature">
+                <h2>קהילה תומכת</h2>
                 <p>טיפים ממשפחות שכבר עברו את השלב.</p>
-            </article>
-        </section>
+            </section>
+        </div>
 
     </main>
 
     <!-- אזור תחתון - משותף לכל העמודים -->
     <footer>
-        <p>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</p>
+        <p><small>Find My Flower © 2026 | פרויקט בקורס בניית מערכות מבוססות WEB</small></p>
     </footer>
 
 </body>
